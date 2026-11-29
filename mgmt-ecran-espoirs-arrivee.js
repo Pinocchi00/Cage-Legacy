@@ -7,17 +7,22 @@ const MGMT_ESP_ARRIVEE_TEXTES={
   manque:'Ce qui manque à {org}'
 }; /* Textes de Claude, relu:false. */
 /* ==== [ANCRE: P9_T2_POSTE_AFFICHAGE] — Monde lot 43 T2 ==== */
-function mgmtPosteObjectifTexte(o){
-  const labels={manque:'Répondre à ce qui manque','lourd-top15':'Un poids lourd dans le top 15 mondial','rang-orgs':'Finir dans les quatre premières organisations','champion-top5':'Un champion dans le top 5 mondial',caisse:'Une caisse positive',popularite:'Faire grandir la réputation',salle:'Remplir la salle','titre-demande':'Répondre à la demande du diffuseur'};
+function mgmtPosteObjectifTexte(o,m){
+  const rang=o.garder?'Garder la '+o.cible+'re place des huit':`Finir dans les ${o.cible} premières organisations`;
+  const lourd=o.garder?'Garder un poids lourd n°1 mondial':`Un poids lourd dans le top ${o.cible} mondial`;
+  const champion=o.garder?'Garder un champion n°1 mondial':`Un champion dans le top ${o.cible} mondial`;
+  const labels={manque:'Répondre à ce qui manque','lourd-top15':lourd,'rang-orgs':rang,'champion-top5':champion,caisse:'Une caisse positive',popularite:o.garder?'Garder la réputation':'Faire grandir la réputation',salle:'Remplir la salle','titre-demande':'Répondre à la demande du diffuseur'};
   return labels[o.t]||'Objectif de la saison';
 }
 function mgmtPosteValeurTexte(m,o){const v=mgmtPosteValeur(m,o);return o.t==='rang-orgs'?`${v}e sur 8`:o.t==='caisse'?mgmtEuros(v):o.t==='manque'?(v?'tenu':'à faire'):`${v}`;}
 /* ==== [ANCRE: P9_T2_CONTRAT_DATE] — Monde lot 43 T2 ==== */
 function mgmtPosteDateTexte(jour){return typeof mgmtJourDateTexte==='function'?mgmtJourDateTexte(jour):String(jour);}
 let MGMT_ESP_ARRIVEE={etape:1,retour:'mgmt_accueil',i:0};
+/* ==== [ANCRE: ARRIVEE_DEUX_ETAPES] — Brief 010 ==== */
+const MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS=2;
 function mgmtEspArriveeOuvrir(etape=1,retour){
   if(!G||!G.mgmt)return;
-  MGMT_ESP_ARRIVEE={etape:G.mgmt.poste?(etape===3?3:etape===2?2:1):(etape===2?2:1),retour:retour||'mgmt_accueil',i:0};
+  MGMT_ESP_ARRIVEE={etape:etape===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS?MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS:1,retour:retour||'mgmt_accueil',i:0};
   if(!Array.isArray(G.mgmt.espoirsPropose)){mgmtEspoirsFixer(G.mgmt);saveMgmt();}
   CL.go('mgmt_espoirs_arrivee');
 }
@@ -55,9 +60,9 @@ function mgmtEspArriveeCartesHtml(m,rows=mgmtEspArriveePropositions(m)){
   }).join('')+'</div>';
 }
 function mgmtEspArriveeFlowHtml(m,step,rows){
-  const labels=m.poste?['TON CONTRAT','CE QUI MANQUE','TES TROIS ESPOIRS']:['CE QUI MANQUE','TES TROIS ESPOIRS'];
+  const labels=m.poste?['TON CONTRAT · CE QUI MANQUE','TES TROIS ESPOIRS']:['CE QUI MANQUE','TES TROIS ESPOIRS'];
   const steps=labels.map((t,i)=>`<button type="button" class="ma-step" ${step===i+1?'aria-current="step" ':''}data-done="${step>i+1}" onclick="CL.mgmtEspArriveeEtape(${i+1})"><b>${step>i+1?'<svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9" fill="none" stroke="currentColor" stroke-width="3"></path></svg>':i+1}</b> ${esc(t)}</button>`).join(' · ');
-  const cards=step===(m.poste?3:2),n=cards?mgmtEspoirs(m).length:0,required=cards?Math.min(3,(rows||mgmtEspoirsProposer(m)).length):0;
+  const cards=step===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS,n=cards?mgmtEspoirs(m).length:0,required=cards?Math.min(3,(rows||mgmtEspoirsProposer(m)).length):0;
   const date=m.poste&&!cards?new Date(mgmtJourDate(m.poste.debut).ts).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}):'';
   return `<div class="ma-toolbar"><div class="po-flow">${steps}</div>${cards?`<div class="ma-counter">${esc(MGMT_ESP_ARRIVEE_TEXTES.gardes)} <b>${n} / ${required}</b></div>`:date?`<div class="ma-day">${esc(date)}, ton premier jour</div>`:''}</div>`;
 }
@@ -148,22 +153,22 @@ function mgmtEspArriveeHtml(){
   const m=G&&G.mgmt;if(!m)return scr_mgmt_bureau();
   const L=MGMT_ESP_ARRIVEE_TEXTES,org=mgmtOrgNom(m),step=MGMT_ESP_ARRIVEE.etape;
   const man=(m.poste?step<=2:step===1)?mgmtManque(m):null;
-  const propositions=step===(m.poste?3:2)?mgmtEspArriveePropositions(m):null;
+  const propositions=step===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS?mgmtEspArriveePropositions(m):null;
   let body='';
-  if(step<=2&&m.poste){
+  if(step===1&&m.poste){
     body=mgmtEspArriveeContratHtml(m,man,org);
 }else if(step===1&&!m.poste){
     body=mfPanneau(`<div class="ma-title">${esc(man?man.titre:'')}</div><div class="ma-lines">${(man?man.lignes:[]).map(x=>`<div class="ma-line"><span>${esc(x.libelle)}</span><b>${esc(x.valeur)}</b></div>`).join('')}</div><div class="ma-leila"><div class="ma-leila-nom">LEÏLA</div><div>${esc(man&&man.leila?'« '+man.leila+' »':'')}</div></div>`,'choisi','ma-panel')
       +mfPanneau(`<div class="ma-objective">${esc(L.objectif.replace('{org}',org))}</div>${man&&man.objectif?`<div class="ma-objective-detail">${esc(man.objectif.texte)}</div>`:''}`,'normal','ma-side')
-      +mfBouton(L.suite,{touche:'Entrée',jaune:true,onclick:`CL.mgmtEspArriveeEtape(${m.poste?3:2})`});
+       +mfBouton(L.suite,{touche:'Entrée',jaune:true,onclick:`CL.mgmtEspArriveeEtape(${MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS})`});
   }else{
     body=mgmtEspArriveeCartesHtml(m,propositions);
   }
   const style='<style>.ma-scene{position:absolute;left:300px;top:112px;width:1564px;height:850px;color:#E9E6E1;font-family:Saira,"Arial Narrow",sans-serif}.ma-heading{font-size:26px;color:#F0B220;margin:0 0 20px}.ma-title{font-size:58px;color:#F0B220;text-transform:uppercase}.ma-lines{margin-top:28px}.ma-line{display:flex;justify-content:space-between;padding:18px;border-bottom:1px solid #625b59;font-size:24px}.ma-line b{font-family:"Saira Extra Condensed",sans-serif;font-size:34px}.ma-panel{position:absolute;left:0;top:20px;width:760px}.ma-side{position:absolute;left:810px;top:20px;width:650px}.ma-objective{font-size:30px}.ma-objective-detail,.ma-leila{font-size:24px;margin-top:24px}.ma-scene>.mf-bouton{position:absolute;left:1170px;top:700px}.ma-counter{font-size:26px;color:#F0B220}.ma-intro{font-size:24px;margin:12px 0}.ma-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.ma-card{height:590px;box-sizing:border-box;padding:16px;background:rgba(240,178,32,.07);border:3px solid #F0B220;display:flex;flex-direction:column;gap:10px;overflow:hidden}.ma-card button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;text-align:left}.ma-angle{font-size:22px!important;color:#F0B220!important}.ma-name{font-family:"Saira Extra Condensed",sans-serif!important;font-size:42px!important;font-weight:800!important;text-transform:uppercase}.ma-record{font:800 40px "Saira Extra Condensed",sans-serif}.ma-meta{font-size:22px}.ma-stats{display:flex;gap:10px}.ma-stats span{flex:1;background:#252121;padding:8px;font-size:22px}.ma-stats b{display:block;font:800 26px "Saira Extra Condensed",sans-serif}.ma-trait{font:800 24px "Saira Extra Condensed",sans-serif;text-transform:uppercase}.ma-phrase{font-size:22px}.ma-status{margin-top:auto!important;font-size:23px!important;color:#F0B220!important}.ma-enter{position:absolute;right:0;bottom:12px;font:800 24px "Saira Extra Condensed",sans-serif;padding:16px;background:#F0B220;color:#0D0B0B;border:0}.ma-enter:disabled{opacity:.45}</style>';
-  const mesure=step===(m.poste?2:1)?'<style>.ma-scene{top:128px;height:856px}.ma-panel{top:0;height:856px}.ma-side{top:0;height:856px}.ma-panel>.mf-p2>.mf-p3,.ma-side>.mf-p2>.mf-p3{padding:15px;gap:16px}.ma-title{font:800 72px/.85 "Saira Extra Condensed",sans-serif;color:#E23A2B}.ma-lines{margin-top:18px}.ma-line{padding:14px 0;border-bottom:2px solid rgba(233,230,225,.16)}.ma-line b{font:800 32px/1 "Saira Extra Condensed",sans-serif}.ma-leila{display:flex;flex-direction:column;gap:10px;margin:0;font:italic 500 26px/1.2 Saira,sans-serif}.ma-leila-nom{font:600 22px/1 Saira,sans-serif;font-style:normal;letter-spacing:.04em;color:rgba(233,230,225,.74)}</style>':step===(m.poste?3:2)?'<style>.ma-scene{top:128px;height:856px}.ma-heading{display:none}.ma-counter{position:absolute;right:0;top:0;font:500 24px/48px Saira,sans-serif;color:#E9E6E1}.ma-counter::first-line{font-weight:500}.ma-intro{position:absolute;left:28px;top:74px;margin:0;font:500 26px/34px Saira,sans-serif;color:#E9E6E1}.ma-cards{position:absolute;left:0;top:166px;width:1564px;grid-template-columns:repeat(3,511px);grid-template-rows:repeat(2,337px);column-gap:16px;row-gap:16px}.ma-card{height:337px;padding:15px;gap:0;position:relative;display:block}.ma-card .ma-angle{position:absolute;left:24px;top:21px;font:600 22px/26px Saira,sans-serif!important}.ma-card .ma-name{position:absolute;left:24px;top:61px;width:360px;height:66px;font:800 58px/1 "Saira Extra Condensed",sans-serif!important;white-space:nowrap;overflow:hidden}.ma-record{position:absolute;right:22px;top:68px;font:800 52px/1 "Saira Extra Condensed",sans-serif}.ma-meta{position:absolute;left:24px;top:132px;font:500 22px/28px Saira,sans-serif;color:rgba(233,230,225,.74)}.ma-stats{position:absolute;left:24px;top:165px;width:460px;gap:0}.ma-stats span{background:none;padding:0;width:247px;flex:none;font:500 22px/25px Saira,sans-serif;color:rgba(233,230,225,.74)}.ma-stats span+span{width:213px}.ma-stats b{font:800 28px/32px "Saira Extra Condensed",sans-serif;color:#E9E6E1}.ma-trait{position:absolute;left:24px;top:226px;font:800 28px/32px "Saira Extra Condensed",sans-serif}.ma-phrase{position:absolute;left:24px;top:275px;font:500 24px/30px Saira,sans-serif}.ma-status{position:absolute;right:18px;top:13px;margin:0!important;background:#F0B220!important;color:#0D0B0B!important;padding:8px 12px!important;font:800 26px/32px "Saira Extra Condensed",sans-serif!important}.ma-enter{display:none}.ma-card .ma-name-l{font-size:46px!important}.ma-card .ma-name-tl{font-size:38px!important}.ma-card .ma-name{left:42px}.ma-card .ma-status{right:14px}</style>':'';
+  const mesure=step===1?'<style>.ma-scene{top:128px;height:856px}.ma-panel{top:0;height:856px}.ma-side{top:0;height:856px}.ma-panel>.mf-p2>.mf-p3,.ma-side>.mf-p2>.mf-p3{padding:15px;gap:16px}.ma-title{font:800 72px/.85 "Saira Extra Condensed",sans-serif;color:#E23A2B}.ma-lines{margin-top:18px}.ma-line{padding:14px 0;border-bottom:2px solid rgba(233,230,225,.16)}.ma-line b{font:800 32px/1 "Saira Extra Condensed",sans-serif}.ma-leila{display:flex;flex-direction:column;gap:10px;margin:0;font:italic 500 26px/1.2 Saira,sans-serif}.ma-leila-nom{font:600 22px/1 Saira,sans-serif;font-style:normal;letter-spacing:.04em;color:rgba(233,230,225,.74)}</style>':step===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS?'<style>.ma-scene{top:128px;height:856px}.ma-heading{display:none}.ma-counter{position:absolute;right:0;top:0;font:500 24px/48px Saira,sans-serif;color:#E9E6E1}.ma-counter::first-line{font-weight:500}.ma-intro{position:absolute;left:28px;top:74px;margin:0;font:500 26px/34px Saira,sans-serif;color:#E9E6E1}.ma-cards{position:absolute;left:0;top:166px;width:1564px;grid-template-columns:repeat(3,511px);grid-template-rows:repeat(2,337px);column-gap:16px;row-gap:16px}.ma-card{height:337px;padding:15px;gap:0;position:relative;display:block}.ma-card .ma-angle{position:absolute;left:24px;top:21px;font:600 22px/26px Saira,sans-serif!important}.ma-card .ma-name{position:absolute;left:24px;top:61px;width:360px;height:66px;font:800 58px/1 "Saira Extra Condensed",sans-serif!important;white-space:nowrap;overflow:hidden}.ma-record{position:absolute;right:22px;top:68px;font:800 52px/1 "Saira Extra Condensed",sans-serif}.ma-meta{position:absolute;left:24px;top:132px;font:500 22px/28px Saira,sans-serif;color:rgba(233,230,225,.74)}.ma-stats{position:absolute;left:24px;top:165px;width:460px;gap:0}.ma-stats span{background:none;padding:0;width:247px;flex:none;font:500 22px/25px Saira,sans-serif;color:rgba(233,230,225,.74)}.ma-stats span+span{width:213px}.ma-stats b{font:800 28px/32px "Saira Extra Condensed",sans-serif;color:#E9E6E1}.ma-trait{position:absolute;left:24px;top:226px;font:800 28px/32px "Saira Extra Condensed",sans-serif}.ma-phrase{position:absolute;left:24px;top:275px;font:500 24px/30px Saira,sans-serif}.ma-status{position:absolute;right:18px;top:13px;margin:0!important;background:#F0B220!important;color:#0D0B0B!important;padding:8px 12px!important;font:800 26px/32px "Saira Extra Condensed",sans-serif!important}.ma-enter{display:none}.ma-card .ma-name-l{font-size:46px!important}.ma-card .ma-name-tl{font-size:38px!important}.ma-card .ma-name{left:42px}.ma-card .ma-status{right:14px}</style>':'';
   const flow=m.poste?'1 TON CONTRAT · 2 CE QUI MANQUE · 3 TES TROIS ESPOIRS':'1 CE QUI MANQUE · 2 TES TROIS ESPOIRS';
    const poStyle='<style>.po-flow{font-size:22px;color:#E9E6E1;margin:0 0 20px}.po-card{position:absolute;top:20px;height:730px;box-sizing:border-box;color:#E9E6E1}.po-card{left:0;width:55%}.po-card+.po-card{left:auto;right:0;width:43%}.po-title{font:800 44px "Saira Extra Condensed",sans-serif;color:#E23A2B}.po-meta{display:flex;flex-direction:column}.po-meta span{display:flex;justify-content:space-between;padding:12px 0;border-bottom:2px solid rgba(233,230,225,.16);font-size:24px}.po-meta b{font:800 32px "Saira Extra Condensed",sans-serif}.po-quote,.po-note{font-size:24px;font-style:italic}.po-issues{font-size:24px;margin-top:32px}.po-objectif{display:flex;gap:16px;padding:14px 0;border-bottom:2px solid rgba(233,230,225,.16);font-size:26px}.po-objectif b{font-size:26px;color:#F0B220}.po-objectif small{display:block;font-size:22px;color:rgba(233,230,225,.74)}.po-note{margin-top:30px}</style>';
-  const moderne=!!m.poste||step===2,cartes=step===(m.poste?3:2);
+  const moderne=!!m.poste||step===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS,cartes=step===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS;
   const identite=mgmtOrgIdentite((mgmtOrgParNom(org)||{}).id);
   const libelle=cartes?'LEÏLA TE CONFIE TROIS ESPOIRS':m.poste?[org,identite&&identite.ville,identite&&identite.annee?'DEPUIS '+identite.annee:''].filter(Boolean).join(' · '):'CE QUI MANQUE';
   const head=moderne?mgmtEspArriveeFlowHtml(m,step,propositions):`<div class="ma-heading">${esc(L.manque.replace('{org}',org))}</div><div class="po-flow">${esc(flow)}</div>`;
@@ -172,20 +177,20 @@ function mgmtEspArriveeHtml(){
 }
 Object.assign(SCREENS,{mgmt_espoirs_arrivee:mgmtEspArriveeHtml});
   Object.assign(CL,{
-   mgmtEspArriveeChoisir(delta){const m=G&&G.mgmt;if(!m||MGMT_ESP_ARRIVEE.etape!==(m.poste?3:2))return;const rows=mgmtEspArriveePropositions(m);MGMT_ESP_ARRIVEE.i=Math.max(0,Math.min(rows.length-1,(MGMT_ESP_ARRIVEE.i||0)+delta));render();},
+    mgmtEspArriveeChoisir(delta){const m=G&&G.mgmt;if(!m||MGMT_ESP_ARRIVEE.etape!==MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS)return;const rows=mgmtEspArriveePropositions(m);MGMT_ESP_ARRIVEE.i=Math.max(0,Math.min(rows.length-1,(MGMT_ESP_ARRIVEE.i||0)+delta));render();},
    mgmtEspArriveeGarderSelection(){const m=G&&G.mgmt;if(!m)return;const x=mgmtEspArriveeSelection(m);if(x)CL.mgmtEspArriveeToggle(x.id);},
    mgmtEspArriveeFicheSelection(){const m=G&&G.mgmt;if(!m)return;const x=mgmtEspArriveeSelection(m);if(x)CL.mgmtEspArriveeFiche(x.id);},
-    mgmtEspArriveeEtape(n){MGMT_ESP_ARRIVEE.etape=G&&G.mgmt&&G.mgmt.poste?Math.max(1,Math.min(3,n)):n===2?2:1;render();},
+    mgmtEspArriveeEtape(n){MGMT_ESP_ARRIVEE.etape=Math.max(1,Math.min(MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS,n));render();},
    mgmtEspArriveeToggle(id){const m=G&&G.mgmt;if(!m)return;const i=mgmtEspArriveePropositions(m).findIndex(x=>x.id===id);if(i>=0)MGMT_ESP_ARRIVEE.i=i;if(mgmtEspoirs(m).includes(id))mgmtEspoirRendre(m,id);else mgmtEspoirGarder(m,id);saveMgmt();render();},
-   mgmtEspArriveeFiche(id){MGMT_ESP_ARRIVEE.retour='mgmt_espoirs_arrivee';CL.mgmtFiche(id);},
+    mgmtEspArriveeFiche(id){CL.mgmtFiche(id);},
    mgmtEspArriveeEntrer(){if(!G||!G.mgmt)return;const n=Math.min(3,mgmtEspoirsProposer(G.mgmt).length);if(mgmtEspoirs(G.mgmt).length<n)return;CL.go('mgmt_carte');}
  });
 keysRegister('mgmt_espoirs_arrivee',{
-   Enter(){if(MGMT_ESP_ARRIVEE.etape<(G.mgmt.poste?3:2))CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape+1);else CL.mgmtEspArriveeGarderSelection();},
+    Enter(){if(MGMT_ESP_ARRIVEE.etape<MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS)CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape+1);else CL.mgmtEspArriveeGarderSelection();},
    Escape(){if(MGMT_ESP_ARRIVEE.etape>1)CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape-1);else CL.go(MGMT_ESP_ARRIVEE.retour||'mgmt_accueil');},
-   Tab(){if(MGMT_ESP_ARRIVEE.etape===(G.mgmt.poste?3:2))CL.mgmtEspArriveeEntrer();},
-   ArrowLeft(){if(MGMT_ESP_ARRIVEE.etape===(G.mgmt.poste?3:2))CL.mgmtEspArriveeChoisir(-1);else CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape-1);},
-   ArrowRight(){if(MGMT_ESP_ARRIVEE.etape===(G.mgmt.poste?3:2))CL.mgmtEspArriveeChoisir(1);else CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape+1);},
+    Tab(){if(MGMT_ESP_ARRIVEE.etape===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS)CL.mgmtEspArriveeEntrer();},
+    ArrowLeft(){if(MGMT_ESP_ARRIVEE.etape===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS)CL.mgmtEspArriveeChoisir(-1);else CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape-1);},
+    ArrowRight(){if(MGMT_ESP_ARRIVEE.etape===MGMT_ESP_ARRIVEE_ETAPE_ESPOIRS)CL.mgmtEspArriveeChoisir(1);else CL.mgmtEspArriveeEtape(MGMT_ESP_ARRIVEE.etape+1);},
    ArrowUp(){CL.mgmtEspArriveeChoisir(-3);},ArrowDown(){CL.mgmtEspArriveeChoisir(3);},
   f(){CL.mgmtEspArriveeFicheSelection();},F(){CL.mgmtEspArriveeFicheSelection();}
  });

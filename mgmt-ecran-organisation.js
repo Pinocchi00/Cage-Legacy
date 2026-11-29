@@ -115,11 +115,12 @@ function mgmtPaliersHtml(m){
 /* ==== [ANCRE: MONDE_LOT81_T1_CROISSANCE] — Monde lot 81 T1 ==== */
 function mgmtCroissanceHtml(m){
   const c=mgmtPaliersCalculer(m), n=c.next;
+  const niveau=(effet)=>Math.max(0,Math.min(3,effet));
   const axes=[
-    ['LES SALLES','La plus grande que l’organisation sait remplir', ['GYMNASE','PALAIS','DÔME','ARÉNA'],['1 500 places','4 000 places','9 000 places','16 000 places'],Math.min(3,c.effets.salle)],
-    ['LE DIFFUSEUR','Suit le rang de fin d’année',['RÉGIONAL','NATIONAL','EUROPÉEN','MONDIAL'],['Lyon et sa région','Toute la France','Huit pays','Partout'],Math.min(3,c.effets.diffuseur)],
-    ['LE RECRUTEUR','Suit le budget de l’organisation',['LA FRANCE','L’EUROPE','LE MONDE','LE MONDE'],['1 mission','1 mission','1 mission','2 missions'],Math.min(3,c.effets.recruteur)],
-    ['LES AGENTS LIBRES','Ils choisissent les mieux classées',['LES OUBLIÉS','LES BONS','LES TRÈS BONS','LES MEILLEURS'],['Personne n’en veut','Top 50 mondial','Top 25 mondial','Top 10 mondial'],Math.min(3,c.effets.agents)]
+    ['LES SALLES','Bonus de remplissage',['NIVEAU 1','NIVEAU 2','NIVEAU 3','NIVEAU 4'],MGMT_PALIERS.slice(1).map(p=>`+${p.salle} % de remplissage`),niveau(c.effets.salle)],
+    ['LE DIFFUSEUR','Bonus sur les droits TV',['NIVEAU 1','NIVEAU 2','NIVEAU 3','NIVEAU 4'],MGMT_PALIERS.slice(1).map(p=>`+${p.diffuseur} % de droits TV`),niveau(c.effets.diffuseur)],
+    ['LE RECRUTEUR','Réduction du coût des missions',['NIVEAU 1','NIVEAU 2','NIVEAU 3','NIVEAU 4'],MGMT_PALIERS.slice(1).map(p=>`${p.recruteur} % de réduction`),niveau(c.effets.recruteur)],
+    ['LES AGENTS LIBRES','Aucun effet actif en jeu',['NIVEAU 1','NIVEAU 2','NIVEAU 3','NIVEAU 4'],['Pas encore d’effet en jeu','Pas encore d’effet en jeu','Pas encore d’effet en jeu','Pas encore d’effet en jeu'],niveau(c.effets.agents)]
   ];
   /* ==== [ANCRE: CROISSANCE_CONTOURS_UNI] — Monde lot 81 T1 ==== */
   const rails=axes.map(([titre,exp,noms,details,niveau])=>`<section class="cr3-axis"><div class="cr3-intro"><b>${titre}</b><span>${esc(exp)}</span></div><div class="cr3-stages"><i class="cr3-line"></i><i class="cr3-progress" style="width:${Math.max(0,niveau)*33.333}%"></i>${noms.map((nom,i)=>`<div class="cr3-stage ${i<niveau?'cr3-passed':i===niveau?'cr3-current':'cr3-future'}"><span class="cr3-marker">${i<niveau?'✓':i>niveau?'<span class="cr3-marker-inner"></span>':''}</span><b>${nom}</b><small>${esc(details[i])}</small></div>`).join('')}</div></section>`).join('');

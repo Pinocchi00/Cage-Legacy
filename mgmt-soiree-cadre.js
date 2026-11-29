@@ -302,7 +302,7 @@ function mgmtSoFinHtml(m,prog){
     +`<div class="so3-fin-salle"><span>LA SALLE</span><b>${esc(places.toLocaleString('fr-FR'))}</b><small>sur ${esc(Number(finance.capacite||0).toLocaleString('fr-FR'))} places${finance.record?' · record à '+esc(finance.record):''}</small></div>`
     +`<div class="so3-fin-ambiance"><span>L'AMBIANCE À LA FIN</span><b>${Array.from({length:10},(_,i)=>`<i class="${i<ambiance?'on':''}"></i>`).join('')}</b><small>${ambiance>=7?'Une grande soirée.':'La soirée est terminée.'}</small></div>`
     +`<div class="so3-fin-recette"><span>LA RECETTE</span><b>${recette<0?'−':'+'} ${esc(mgmtEuros(Math.abs(recette)))}</b><small>PRIMES PAYÉES</small></div></section>`
-    +`<nav class="so3-fin-actions" aria-label="Actions de fin de soirée">${mfBouton('Tous les résultats',{touche:'R',onclick:'CL.go("mgmt_resultats")'})}${mfBouton('Le lendemain',{touche:'Entrée',jaune:true,onclick:'CL.mgmtSoFin()'})}</nav></section>`;
+    +`<nav class="so3-fin-actions" aria-label="Actions de fin de soirée">${mfBouton('Tous les résultats',{touche:'R',onclick:'CL.mgmtSoFinResultats()'})}${mfBouton('Le lendemain',{touche:'Entrée',jaune:true,onclick:'CL.mgmtSoFin()'})}</nav></section>`;
 }
 /** Le repli quand une trace manque (sauvegarde incomplète) : on rend la main au joueur sans rien montrer d'inventé. */
 function mgmtSoireeFallback(){
@@ -322,7 +322,7 @@ function scr_mgmt_soiree_cadre(){
     touches=[{ks:['Entrée'],t:'Commencer la soirée',jaune:true,onclick:'CL.mgmtSoCommencer()'}];
   }else if(moment==='fin'){
     corps=mgmtSoFinHtml(m,prog); grise=false; courant='resultats';
-     touches=[{ks:['R'],t:'Tous les résultats',onclick:'CL.go("mgmt_resultats")'},{ks:['Entrée'],t:'Le lendemain',jaune:true,onclick:'CL.mgmtSoFin()'}];
+      touches=[{ks:['R'],t:'Tous les résultats',onclick:'CL.mgmtSoFinResultats()'},{ks:['Entrée'],t:'Le lendemain',jaune:true,onclick:'CL.mgmtSoFin()'}];
   }else{
     corps=mgmtSoEntreHtml(m,prog,index,focus);
     touches=[{ks:['←','→'],t:'Autre combat'},...(focus<index?[{ks:['Échap'],t:'Prochain combat',onclick:'CL.mgmtSoAutre(0)'}]:[{ks:['F'],t:'L’avant-combat',onclick:'CL.mgmtSoAvant()'},{ks:['P'],t:'Passer le combat',onclick:'CL.mgmtSoPasser()'}]),
@@ -432,12 +432,23 @@ Object.assign(CL,{
   mgmtSoFin(){
     if(!G||!G.mgmt||!G.mgmt.lastEvent) return;
     if(MGMT_SOIREE.index<G.mgmt.lastEvent.fights.length) return;
+    if(typeof MGMT_LENDEMAIN_CONSULTATION!=='undefined') MGMT_LENDEMAIN_CONSULTATION=false;
     const m=G.mgmt, touched=Array.isArray(m.lastEvent.touched)?m.lastEvent.touched:[];
     MGMT_SOIREE_UI.commence=null; MGMT_SOIREE_UI.focus=null;
     /* ==== [ANCRE: P7_T2_EFFACER_VUES] — Monde lot 49 T1 ==== */
     delete m.vues;
     /* Brief démo, lot 6 T2 : le lendemain passe après chaque soirée, blessés ou non. */
     CL.go('mgmt_lendemain');
+  },
+  /* ==== [ANCRE: MGMT_SOIREE_FIN_RESULTATS] — Lot 2 brief 001 ==== */
+  mgmtSoFinResultats(){
+    if(!G||!G.mgmt||!G.mgmt.lastEvent) return;
+    if(MGMT_SOIREE.index<G.mgmt.lastEvent.fights.length) return;
+    if(typeof MGMT_LENDEMAIN_CONSULTATION!=='undefined') MGMT_LENDEMAIN_CONSULTATION=false;
+    const m=G.mgmt;
+    MGMT_SOIREE_UI.commence=null; MGMT_SOIREE_UI.focus=null;
+    delete m.vues;
+    CL.mgmtLendemainResultats();
   },
   /** Le combat vu depuis l'écran de soirée : l'écran animé avec l'agenda, l'arène d'avant sans. */
   mgmtSoireeVoir(){
@@ -458,7 +469,8 @@ function mgmtSoTouche(nom){
     if(!mgmtSoAgenda()){ const f=MGMT_SO_ANCIENNES_TOUCHES[nom]; if(f) f(); return; }
     const m=G.mgmt, n=m.lastEvent.fights.length, i=MGMT_SOIREE.index;
     const ouverture=i<=0&&!mgmtSoCommence();
-    if(nom==='Enter'){
+    if(nom==='r'){ if(i>=n) CL.mgmtSoFinResultats(); }
+    else if(nom==='Enter'){
       if(ouverture) CL.mgmtSoCommencer();
       else if(i>=n) CL.mgmtSoFin();
       else if(MGMT_SOIREE_UI.focus!==null&&MGMT_SOIREE_UI.focus<i) CL.mgmtSoRevoir(MGMT_SOIREE_UI.focus);
@@ -478,6 +490,7 @@ keysRegister('mgmt_soiree',{
   '2'(){ if(!mgmtSoAgenda()) MGMT_SO_ANCIENNES_TOUCHES['2'](); },
   '3'(){ if(!mgmtSoAgenda()) MGMT_SO_ANCIENNES_TOUCHES['3'](); },
   Enter:mgmtSoTouche('Enter'),
+  r:mgmtSoTouche('r'), R:mgmtSoTouche('r'),
   p:mgmtSoTouche('p'), P:mgmtSoTouche('p'),
   f:mgmtSoTouche('f'), F:mgmtSoTouche('f'),
   v:mgmtSoTouche('v'), V:mgmtSoTouche('v'),

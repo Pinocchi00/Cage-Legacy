@@ -7,7 +7,7 @@
    jugée par mgmtContratReponse (le combattant peut refuser) ; la prime de signature est débitée à l'acceptation. La presse
    (« Cage Hebdo en dit ») est d'auteur, lot 10 : absente de la fiche d'offre tant qu'elle n'existe pas. ==== */
 
-let MGMT_CONTRATS={mode:'contrats',sexe:'H',div:'',curseur:0,n:3,b:null,msg:''};
+let MGMT_CONTRATS={mode:'contrats',sexe:'H',div:'',curseur:0,n:null,b:null,msg:''};
 const MGMT_CONTRATS_LIGNES=9;
 
 const MGMT_CT_REFUS_TEXTES={'trop-bas':'Refusé : il demande plus par combat.','trop-grand':'Refusé : il vise plus haut que l’organisation.',
@@ -20,7 +20,10 @@ function mgmtContratsLignes(m){
   if(F.mode==='contrats'){
     for(const f of m.roster||[]){ if(f.retired||!garde(f.div)) continue; out.push({f,id:f.id,propre:true}); }
     const ordre=allDivisions().map(x=>x.id);
-    out.sort((a,b)=>ordre.indexOf(a.f.div)-ordre.indexOf(b.f.div)||(mgmtDivisionRank(m,a.f)||999)-(mgmtDivisionRank(m,b.f)||999)||(a.id<b.id?-1:1));
+    out.sort((a,b)=>ordre.indexOf(a.f.div)-ordre.indexOf(b.f.div)
+      ||((mgmtRangAffichable(m,a.f)==='C'?0:1)-(mgmtRangAffichable(m,b.f)==='C'?0:1))
+      ||((mgmtRangAffichable(m,a.f)||999)-(mgmtRangAffichable(m,b.f)||999))
+      ||(a.id<b.id?-1:1));
   }else{
     for(const f of m.roster||[]){ if(f.retired||!f.libre||!garde(f.div)) continue; out.push({f,id:f.id,propre:true,ancien:true}); }
     for(const dd of allDivisions()){
@@ -116,21 +119,21 @@ function mgmtContratsOffreHtml(m,x){
   const ban=`<div class="mf-eff-banniere"><div class="mf-eff-b2"><div class="mf-eff-b3"><div class="mf-eff-banniere-nom"><span style="font-size:34px">${esc(prenom)}</span><span style="font-size:${mfCorps(nom,380,92,46)}px">${esc(nom)}</span></div></div></div></div>`;
   const cible=x.propre?f:mgmtExteriorPourOffre(m,x.id)||f;
   const reno=x.propre&&!!f.ct;
-  const demande=mgmtBourseSouhaitee(m,cible,reno), b=Number.isFinite(F.b)?F.b:demande;
-  const n=Math.max(MGMT_CT_MIN,Math.min(MGMT_CT_MAX,F.n));
-  const pips=[]; for(let i=1;i<=8;i++) pips.push(`<button type="button" class="${i<=n?'on':''}" onclick="CL.mgmtContratsN(${i})">${i}</button>`);
+  const demande=mgmtBourseSouhaitee(m,cible,reno), b=Number.isFinite(F.b)?F.b:null;
+  const n=Number.isSafeInteger(F.n)?Math.max(MGMT_CT_MIN,Math.min(MGMT_CT_MAX,F.n)):null;
+  const pips=[]; for(let i=1;i<=8;i++) pips.push(`<button type="button" class="${n!==null&&i<=n?'on':''}" onclick="CL.mgmtContratsN(${i})">${i}</button>`);
   const rest=reno?mgmtContratRestants(f):0;
   /* Planche « Contrats » : le contrat en cours se lit d'un coup d'œil, en grand, avant le nouveau. */
   const actuel=reno?`<div class="mf-ct-cours"><div class="mf-eff-fiche-s">Contrat en cours</div><div class="mf-ct-cours-l"><b>${esc(rest)}</b><span>combat${rest>1?'s':''}<br>restant${rest>1?'s':''}</span><em>${esc(mgmtEuros(f.ct.b))} par combat</em></div></div>`:'';
-  const prime=mgmtContratPrime(n,b);
+  const prime=mgmtContratPrime(n===null?MGMT_CT_MIN:n,b===null?demande:b);
   /* Corrections du 08/10, lot 8 : au dernier palier il refuse tout combat sauf contre un nom moins connu, et il finit par partir ; le joueur peut aussi le libérer. */
   const palier4=reno&&mgmtContratPalier(m,f)>=4;
   const depart=palier4?ligne('Il refuse tout combat',`sauf contre un nom moins connu · part dans ${Math.max(0,mgmtCtSeuils(m)[3]+mgmtCtDepart(m)-mgmtContratAttente(m,f))} soirée${mgmtCtSeuils(m)[3]+mgmtCtDepart(m)-mgmtContratAttente(m,f)>1?'s':''}`):'';
   const libere=reno?mfBouton('Libérer · '+mgmtEuros(mgmtContratIndemnite(f)),{touche:'L',onclick:'CL.mgmtContratsLiberer()'}):'';
   const corps=`<div class="mf-ct-offre">${actuel}<div class="mf-eff-fiche-s">${reno?'NOUVEAU CONTRAT':'TON OFFRE'}</div>`
     +depart
-    +ligne('Nombre de combats',n+' COMBAT'+(n>1?'S':''))+`<div class="mf-ct-n">${pips.join('')}</div>`
-    +ligne('Il demande, par combat',mgmtEuros(demande))+ligne('Tu proposes, par combat',mgmtEuros(b))+ligne('Prime de signature',mgmtEuros(prime))
+    +(n===null?'':ligne('Nombre de combats',n+' COMBAT'+(n>1?'S':'')))+`<div class="mf-ct-n">${pips.join('')}</div>`
+    +ligne('Il demande, par combat',mgmtEuros(demande))+ligne('Tu proposes, par combat',b===null?'—':mgmtEuros(b))+ligne('Prime de signature',mgmtEuros(prime))
     +mgmtContratsDitHtml(m,x)
     +(F.msg?`<div class="mf-ct-msg">${esc(F.msg)}</div>`:'')+`</div>`
     +`<div class="mf-eff-fiche-pied">${libere}${mfBouton(reno?'Proposer ce contrat':(x.propre?'Reprendre':'Proposer ce contrat'),{touche:'Entrée',jaune:true,onclick:'CL.mgmtContratsPropose()'})}</div>`;
@@ -139,10 +142,10 @@ function mgmtContratsOffreHtml(m,x){
 
 function mgmtContratsClamp(){ const m=G.mgmt, F=MGMT_CONTRATS, l=mgmtContratsLignes(m); F.curseur=Math.max(0,Math.min(F.curseur,l.length-1)); return l; }
 Object.assign(CL,{
-  mgmtContratsVa(i){ if(Number.isSafeInteger(i)&&i>=0){ MGMT_CONTRATS.curseur=i; MGMT_CONTRATS.b=null; MGMT_CONTRATS.msg=''; render(); } },
-  mgmtContratsBouge(d){ const n=mgmtContratsLignes(G.mgmt).length; if(!n) return; MGMT_CONTRATS.curseur=((MGMT_CONTRATS.curseur||0)+d+n)%n; MGMT_CONTRATS.b=null; MGMT_CONTRATS.msg=''; render(); },
+  mgmtContratsVa(i){ if(Number.isSafeInteger(i)&&i>=0){ MGMT_CONTRATS.curseur=i; MGMT_CONTRATS.b=null; MGMT_CONTRATS.n=null; MGMT_CONTRATS.msg=''; render(); } },
+  mgmtContratsBouge(d){ const n=mgmtContratsLignes(G.mgmt).length; if(!n) return; MGMT_CONTRATS.curseur=((MGMT_CONTRATS.curseur||0)+d+n)%n; MGMT_CONTRATS.b=null; MGMT_CONTRATS.n=null; MGMT_CONTRATS.msg=''; render(); },
   mgmtContratsN(n){ if(Number.isSafeInteger(n)&&n>=MGMT_CT_MIN&&n<=MGMT_CT_MAX){ MGMT_CONTRATS.n=n; MGMT_CONTRATS.msg=''; render(); } },
-  mgmtContratsNBouge(d){ CL.mgmtContratsN(Math.max(MGMT_CT_MIN,Math.min(MGMT_CT_MAX,MGMT_CONTRATS.n+d))); },
+  mgmtContratsNBouge(d){ const base=Number.isSafeInteger(MGMT_CONTRATS.n)?MGMT_CONTRATS.n:3; CL.mgmtContratsN(Math.max(MGMT_CT_MIN,Math.min(MGMT_CT_MAX,base+d))); },
   mgmtContratsBourse(d){
     const m=G.mgmt, l=mgmtContratsLignes(m), x=l[MGMT_CONTRATS.curseur]; if(!x) return;
     const cible=x.propre?x.f:(mgmtExteriorPourOffre(m,x.id)||x.f), dem=mgmtBourseSouhaitee(m,cible,x.propre&&!!x.f.ct);
@@ -167,10 +170,11 @@ Object.assign(CL,{
   mgmtContratsPropose(){
     const m=G.mgmt, F=MGMT_CONTRATS, l=mgmtContratsLignes(m), x=l[F.curseur]; if(!x) return;
     const cible=x.propre?x.f:(mgmtExteriorPourOffre(m,x.id)||x.f);
-    const reno=x.propre&&!!x.f.ct, b=Number.isFinite(F.b)?F.b:mgmtBourseSouhaitee(m,cible,reno);
+    if(!Number.isFinite(F.b)||!Number.isSafeInteger(F.n)) return;
+    const reno=x.propre&&!!x.f.ct, b=F.b;
     const r=reno?mgmtContratRenouveler(m,x.id,F.n,b):mgmtContratSigner(m,x.id,F.n,b);
     F.msg=r.ok?`Signé : ${F.n} combat${F.n>1?'s':''}, prime de ${mgmtEuros(r.prime)}.`:(MGMT_CT_REFUS_TEXTES[r.raison]||'Refusé.');
-    if(r.ok){ saveMgmt(); F.b=null; }
+    if(r.ok){ saveMgmt(); F.b=null; F.n=null; }
     render();
   },
 });

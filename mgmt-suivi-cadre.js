@@ -54,6 +54,24 @@ function mgmtSuEvolution(x,clair){
   const gagne=x.delta>0, n=Math.abs(x.delta);
   return `<span class="mf-su-evo${gagne?'':' perdu'}">${gagne?MF_SVG_GAGNE(clair?'#0D0B0B':'#E9E6E1'):MF_SVG_PERDU}<b>${esc(n)}</b></span>`;
 }
+/* ==== [ANCRE: CLASSEMENT_HISTORIQUE_ORGS] — Brief 011 ==== */
+function mgmtSuHistoriqueExterne(m,id){
+  const combats=[];
+  for(const org of Object.values(m.orgs||{})) for(const t of org.hist||[]){
+    if(!t||!t.a||!t.b) continue;
+    const cote=t.a.id===id?'A':(t.b.id===id?'B':null);
+    if(cote) combats.push({t,cote});
+  }
+  combats.sort((a,b)=>(b.t.c||0)-(a.t.c||0));
+  if(!combats.length) return null;
+  const issue=c=>c.t.winner==='D'?'draw':(c.t.winner===c.cote?'win':'loss');
+  const premier=issue(combats[0]); let n=0;
+  for(const c of combats){if(issue(c)!==premier) break;n++;}
+  const dernier=combats[0], adv=dernier.cote==='A'?dernier.t.b:dernier.t.a;
+  return {serie:mgmtSerieTexte({issue:premier,n}),dernier:{issue:premier,famille:MGMT_FAMILY_LABELS[dernier.t.family]||'',adv:mgmtNomParId(m,adv.id).last}};
+}
+/* ==== [FIN ANCRE] ==== */
+
 /* Demande d'Anthony du 08/10/2026 : sur les trois grandes cartes (champion, 1er, 2e) comme sur la planche, le prénom et le nom seuls — le surnom chevauchait le palmarès ; il reste dans le tableau et sur la fiche. */
 function mgmtSuCarteClassement(m,x,selectionne,k){
   const n=mgmtNomParId(m,x.id), rec=`${x.W}-${x.L}-${x.D}`;
@@ -83,7 +101,11 @@ function scr_mgmt_classements_cadre(){
   if(!['liste','meilleurs','records'].includes(F.vue)) F.vue='liste';
   if(F.vue==='meilleurs') return scr_mgmt_meilleurs_cadre();
   if(F.vue==='records') return scr_mgmt_records_cadre();
-  const lignes=mgmtClassementLignes(m,div,F.portee);
+  const lignes=mgmtClassementLignes(m,div,F.portee).map(x=>{
+    if(x.serie&&x.dernier) return x;
+    const detail=mgmtSuHistoriqueExterne(m,x.id);
+    return detail?{...x,serie:x.serie||detail.serie,dernier:x.dernier||detail.dernier}:x;
+  });
   if(F.curseur>=lignes.length) F.curseur=Math.max(0,lignes.length-1);
   if(F.curseur<0) F.curseur=0;
   /* Les trois premières places sont des cartes (le champion, puis les rangs 1 et 2) ; le reste est un tableau. */
@@ -649,8 +671,9 @@ function scr_mgmt_resultats(){
      const det=cur?mgmtSuReDetailHtml(m,cur,rangs[cur.k]-1,revoyable,derniere):'';
      const lecture=cur?mgmtSuReChiffresHtml(m,m.hist[cur.i]):'';
      const chiffres=lecture?`<details class="mf-re-chiffres-resume"><summary>Statistiques rapides</summary>${lecture}</details>`:'';
-    corps=`<div class="mf-re-m"><div class="mf-re-sdt"><div class="mf-re-sdt-h"><div class="mf-re-T">${esc(org+' Fight Night '+s.n)}</div><div class="mf-re-puce${joueur?' a-toi':''}">${esc(puce)}</div></div>${ligneTete?`<div class="mf-re-l1 t2">${esc(ligneTete)}</div>`:''}</div>${pan('mf-re-tab',tab)}</div>`
-       +`<div class="mf-re-d">${pan('mf-re-det',det)}${chiffres}${jaune}</div>`;
+     const lendemain=joueur&&derniere?mfBouton('Le lendemain',{touche:'L',onclick:'CL.mgmtLendemainConsulter()'}):'';
+     corps=`<div class="mf-re-m"><div class="mf-re-sdt"><div class="mf-re-sdt-h"><div class="mf-re-T">${esc(org+' Fight Night '+s.n)}</div><div class="mf-re-puce${joueur?' a-toi':''}">${esc(puce)}</div></div>${ligneTete?`<div class="mf-re-l1 t2">${esc(ligneTete)}</div>`:''}</div>${pan('mf-re-tab',tab)}</div>`
+        +`<div class="mf-re-d">${pan('mf-re-det',det)}${chiffres}${lendemain}${jaune}</div>`;
     libelle=org+' Fight Night '+s.n+(dateLongue?' · '+dateLongue:'');
   }
   const contenu=`<main class="mf-contenu mf-re">${gauche}${corps}</main>`;
@@ -904,6 +927,8 @@ keysRegister('mgmt_resultats',{
   f(){ CL.mgmtSuReFiche(); }, F(){ CL.mgmtSuReFiche(); },
   c(){ CL.mgmtSuReReleve(); }, C(){ CL.mgmtSuReReleve(); },
   Enter(){ CL.mgmtSuReProchaine(); },
+  l(){ if(G&&G.mgmt&&mgmtSuReSoirees(G.mgmt)[MGMT_SU_RE.s]?.n===G.mgmt.eventsPlayed) CL.mgmtLendemainConsulter(); },
+  L(){ if(G&&G.mgmt&&mgmtSuReSoirees(G.mgmt)[MGMT_SU_RE.s]?.n===G.mgmt.eventsPlayed) CL.mgmtLendemainConsulter(); },
   Escape(){ CL.go('mgmt_accueil'); },
 });
 keysRegister('mgmt_releve',{

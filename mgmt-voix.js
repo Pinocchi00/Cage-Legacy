@@ -147,8 +147,14 @@ function mgmtVoixContexte(m,f,situation){
     ctx.adv=adv.name;
     paresseux('rang_adv',()=>{ const r2=mgmtDivisionRank(m,adv,'world'); return r2===null?null:mgmtRankLabel(r2,divById(adv.div)); });
   }
-  if(situation==='inactivite'&&Number.isSafeInteger(f.lastCycle)){
-    ctx.mois=Math.max(1,Math.round((m.cycle-f.lastCycle)*MGMT_VOIX_MOIS_PAR_CYCLE));
+  if(situation==='inactivite'){
+    const combats=mgmtResultatsDetail(m,f).filter(t=>Number.isFinite(t.c));
+    const dernier=combats.length?combats[0].c:(Number.isSafeInteger(f.lastCycle)?f.lastCycle:null);
+    if(Number.isSafeInteger(dernier)){
+      const mois=Math.max(1,Math.round((m.cycle-dernier)*MGMT_VOIX_MOIS_PAR_CYCLE));
+      ctx.mois=mois;
+      ctx.attente=mgmtTraitDureeMois(mois);
+    }
   }
   return ctx;
 }

@@ -321,7 +321,7 @@ SCREENS.mgmt_accueil=scr_mgmt_accueil;
 Object.assign(CL,{
   mgmtAccueilActu(cle){const row=mgmtActualites(G.mgmt).find(x=>x.cle===cle);if(!row)return;MGMT_ACTUALITES_UI.cle=cle;MGMT_ACTUALITES_UI.id=null;mgmtActuLire(G.mgmt,cle);saveMgmt();CL.go('mgmt_actualites');},
   /* ==== [ANCRE: MGMT_PRESENTATION_ACCUEIL_GESTE] — Monde lot 3 T5 ==== */
-  mgmtAccueilNom(id){if(!CL.mgmtPresentationOuvrir('combattant',[id])) CL.mgmtFiche(id);},
+  mgmtAccueilNom(id){CL.mgmtFiche(id);},
   /** Le curseur des événements de la semaine. */
   mgmtAccueilDeplacer(dir){
     if(!G||!G.mgmt) return;

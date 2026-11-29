@@ -22,11 +22,10 @@ test('Monde lot 3 T5 — cinq entrées et retour exact',()=>{
   const w=passe();
   w.eval(`var prPair=mgmtSoireeProgramme(G.mgmt)[0];G.mgmt.card.main=[{a:prPair.a.id,b:prPair.b.id,rounds:3}];G.mgmt.card.prelims=[{a:prPair.a.id,b:prPair.b.id,rounds:3}];
     MGMT_CART={pick:null,cursor:0,div:prPair.a.div};MGMT_PRELIMS.i=0;`);
-  for(const route of ['mgmt_carte','mgmt_prelims','mgmt_soiree','mgmt_presse','mgmt_accueil']){
+  for(const route of ['mgmt_carte','mgmt_prelims','mgmt_soiree','mgmt_presse']){
     w.eval(`CL.go('${route}')`);
     const avant=w.eval(`JSON.stringify([G.mgmt,MGMT_CART,MGMT_PRELIMS,MGMT_SOIREE.index,MGMT_SU_PR,MGMT_ACCUEIL])`);
-    if(route==='mgmt_accueil')w.eval(`document.querySelector('.mf-ac-nom').click()`);
-    else clic(w,route==='mgmt_soiree'?'Avant-combat':'Présentation');
+    clic(w,route==='mgmt_soiree'?'Avant-combat':'Présentation');
     assert.ok(['mgmt_presentation_combattant','mgmt_presentation_combat','mgmt_soiree_avant'].includes(w.eval('G.screen')));
     const r=lire(w,`const v=mgmtPresentationCadre();return {id:v.ids,retour:v.retour,valide:!!mgmtPresentationDonnees(G.mgmt,v)};`);
     assert.equal(r.retour,route);assert.ok(r.valide);

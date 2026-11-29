@@ -225,7 +225,8 @@ function scr_mgmt_arrivee(){
   const headerPremiere=`<div class="tuile"><div class="lab">Ta première soirée</div><div class="T">${esc(String(daysText))}</div><div class="s">${esc(ou&&ou.soiree&&ou.soiree.nom||'')}</div></div>`;
 
   const attend=mgmtAccueilContenu(m).attend.prochaine;
-  const prochainTitre=attend?attend.titre:'Ouvrir la carte';
+  const espoirsAChoisir=mgmtArriveeEspoirsAChoisir(m);
+  const prochainTitre=espoirsAChoisir?'Ton contrat et tes espoirs':(attend?attend.titre:'Ouvrir la carte');
   const prochainDetail=attend?attend.detail:'';
   const prefixTexte= nSigned>0 ? ( (pred? ( (pred.prenom+' '+pred.nom).trim() ):'Le matchmaker') + ' a signé ' + nSigned + ' combat' + (nSigned>1?'s':'') + '. ' ) : '';
 
@@ -265,10 +266,13 @@ function scr_mgmt_arrivee(){
      promList.map(p=>`<div class="carte-l"><div class="col"><div class="l1">${mgmtArriveeNom(p.id,p.nom)} : ${esc(p.demande)}</div><div class="l2">Au plus tard : ${esc(p.echeance)}</div></div><button type="button" class="aller ar-action" onclick="CL.mgmtCarte()">Décider ›</button></div>`).join('')+`</div>`:'';
   const contratsBlock=premiere&&namesFin.length?`<div class="bloc"><div class="sous">Ses contrats qui finissent · ${esc(namesFin.length)}</div>
      <div class="carte-l"><div class="col"><div class="l1">${namesFin.map(f=>mgmtArriveeNom(f.id,f.last||f.name)).join(', ')}</div><div class="l2">Un dernier combat à leur contrat</div></div><button type="button" class="aller ar-action" onclick="CL.go('mgmt_contrats')">Contrats ›</button></div></div>`:'';
+  const pasPremier=espoirsAChoisir?'<div class="carte-l" style="justify-content:flex-start"><div class="ar-num">1</div><div class="l1">Lis ton contrat et choisis tes espoirs.</div></div>':'';
+  const pasDecalage=espoirsAChoisir?1:0;
   const pasBlock=`<div class="bloc ar-pas"><div class="sous">Tes premiers pas</div>
-     <div class="carte-l" style="justify-content:flex-start"><div class="ar-num">1</div><div class="l1">Ouvre la Carte : cinq combats à composer.</div></div>
-     <div class="carte-l" style="justify-content:flex-start"><div class="ar-num">2</div><div class="l1">Laisse Leïla proposer, ou choisis toi-même.</div></div>
-     <div class="carte-l" style="justify-content:flex-start"><div class="ar-num">3</div><div class="l1">Quand la carte est complète, pose la soirée au Calendrier.</div></div>
+     ${pasPremier}
+     <div class="carte-l" style="justify-content:flex-start"><div class="ar-num">${1+pasDecalage}</div><div class="l1">Ouvre la Carte : cinq combats à composer.</div></div>
+     <div class="carte-l" style="justify-content:flex-start"><div class="ar-num">${2+pasDecalage}</div><div class="l1">Laisse Leïla proposer, ou choisis toi-même.</div></div>
+     <div class="carte-l" style="justify-content:flex-start"><div class="ar-num">${3+pasDecalage}</div><div class="l1">Quand la carte est complète, pose la soirée au Calendrier.</div></div>
     </div>`;
 
   const jauneDetail = premiere ? ( (prefixTexte?`<div style="font-size:24px;line-height:1.1">${esc(prefixTexte+ (prochainDetail?' '+prochainDetail:''))}</div>`:'') ) :
@@ -310,9 +314,14 @@ SCREENS.mgmt_arrivee=scr_mgmt_arrivee;
    sauvegarde ni faire croire que la carrière recommence. ==== */
 let MGMT_ARRIVEE_CHANGEMENT=false;
 
+/* ==== [ANCRE: MGMT_ARRIVEE_ESPOIRS_A_CHOISIR] — Brief 012 ==== */
+function mgmtArriveeEspoirsAChoisir(m){
+  return !!(m&&mgmtSoireesJoueur(m)===0&&!(m.passe&&m.passe.enCours)&&(!Array.isArray(m.espoirs)||!m.espoirs.length)&&!Array.isArray(m.espoirsPropose));
+}
+
 Object.assign(CL,{
   mgmtArriveeOuvrir,
-  mgmtArriveeFin(){ if(MGMT_ARRIVEE_CHANGEMENT){MGMT_ARRIVEE_CHANGEMENT=false;return CL.go('mgmt_accueil');} if(G.mgmt&&mgmtSoireesJoueur(G.mgmt)===0&&!(G.mgmt.passe&&G.mgmt.passe.enCours)&&(!Array.isArray(G.mgmt.espoirs)||!G.mgmt.espoirs.length)&&!Array.isArray(G.mgmt.espoirsPropose)){mgmtEspoirsFixer(G.mgmt);saveMgmt();mgmtEspArriveeOuvrir(1,'mgmt_carte');return;} if(!G.mgmt||mgmtSoireesJoueur(G.mgmt)>0) return CL.go('mgmt_accueil'); CL.mgmtCarte(); },
+  mgmtArriveeFin(){ if(MGMT_ARRIVEE_CHANGEMENT){MGMT_ARRIVEE_CHANGEMENT=false;return CL.go('mgmt_accueil');} if(mgmtArriveeEspoirsAChoisir(G.mgmt)){mgmtEspoirsFixer(G.mgmt);saveMgmt();mgmtEspArriveeOuvrir(1,'mgmt_carte');return;} if(!G.mgmt||mgmtSoireesJoueur(G.mgmt)>0) return CL.go('mgmt_accueil'); CL.mgmtCarte(); },
 });
 keysRegister('mgmt_arrivee',{ ArrowUp(){mgmtArriveeChoisir(-1,false);}, ArrowDown(){mgmtArriveeChoisir(1,false);}, Tab(e){mgmtArriveeChoisir(e&&e.shiftKey?-1:1,true);}, Enter(){mgmtArriveeOuvrir();}, Escape(){CL.go('mgmt_accueil');} });
 /* ==== [FIN ANCRE] ==== */
