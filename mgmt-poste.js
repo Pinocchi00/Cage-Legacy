@@ -21,20 +21,39 @@ function mgmtPosteRang(m){
   const id=typeof mgmtPredecesseurOrgId==='function'?mgmtPredecesseurOrgId(m):null;
   const row=rows&&rows.find(x=>x.id===id); return row?row.rang:4;
 }
+/* ==== [ANCRE: MONDE_LOT2_OBJECTIFS_ATTEINT] — Brief 008 ==== */
+function mgmtPosteAtteint(m,o){
+  if(o.garder){
+    if(o.t==='rang-orgs') return mgmtPosteValeur(m,o)<=o.cible;
+    if(o.t==='popularite') return mgmtPosteValeur(m,o)>=o.cible;
+    return mgmtPosteValeur(m,o)>0;
+  }
+  if(o.t==='rang-orgs') return mgmtPosteValeur(m,o)<=o.cible;
+  if(o.t==='caisse'||o.t==='popularite') return mgmtPosteValeur(m,o)>=o.cible;
+  if(o.t==='manque') return o.e==='tenu';
+  return mgmtPosteValeur(m,o)>0;
+}
 function mgmtPosteInit(m){
   if(!m||m.poste) return m&&m.poste||null;
   const manque=mgmtManque(m), objs=[];
   if(manque&&manque.objectif&&manque.objectif.cible) objs.push({t:'manque',cible:1,e:'cours',v:0});
   const rang=mgmtPosteRang(m), pop=mgmtOrgProfil(m).popularite;
+  const meilleursLourds=(m.roster||[]).filter(f=>f&&f.div==='H-heavy').map(f=>(mgmtDivisionRanking(m,f.div,'world')||[]).findIndex(r=>r.id===f.id)+1).filter(r=>r>0);
+  const meilleursChampions=(m.roster||[]).filter(f=>f&&mgmtChampionIds(m).has(f.id)).map(f=>(mgmtDivisionRanking(m,f.div,'world')||[]).findIndex(r=>r.id===f.id)+1).filter(r=>r>0);
+  const lourd=meilleursLourds.length?Math.min(...meilleursLourds):Infinity, champion=meilleursChampions.length?Math.min(...meilleursChampions):Infinity;
+  const cran=(rang,echelles)=>{const cible=echelles.find(x=>x<rang);return cible===undefined?{cible:echelles[echelles.length-1],garder:true}:{cible};};
+  const objectifLourd=lourd===1?{cible:1,garder:true}:cran(lourd,[15,10,5,1]);
+  const objectifChampion=champion===1?{cible:1,garder:true}:cran(champion,[5,3,1]);
+  const popularite=MGMT_POSTE.seuils.popularite.find(x=>x>pop);
   const candidats=[
-    {t:'lourd-top15',cible:15},{t:'rang-orgs',cible:Math.max(1,rang-1)},
-    {t:'champion-top5',cible:5},{t:'caisse',cible:0},
-    {t:'popularite',cible:MGMT_POSTE.seuils.popularite.find(x=>x>pop)||Math.min(100,pop+10)}
+    {t:'lourd-top15',...objectifLourd},{t:'rang-orgs',cible:Math.max(1,rang-1),...(rang===1?{cible:1,garder:true}:{})},
+    {t:'champion-top5',...objectifChampion},{t:'caisse',cible:0},
+    {t:'popularite',cible:popularite===undefined?MGMT_POSTE.seuils.popularite[MGMT_POSTE.seuils.popularite.length-1]:popularite,...(popularite===undefined?{garder:true}:{})}
   ];
   for(const o of candidats){
     if(objs.length>=4) break;
-    const acquis=o.t==='rang-orgs'&&rang<=o.cible||o.t==='popularite'&&pop>=o.cible;
-    if(!acquis) objs.push({t:o.t,cible:o.cible,e:'cours',v:0});
+    const obj={...o,e:'cours',v:0};
+    if(obj.garder||!mgmtPosteAtteint(m,obj)) objs.push(obj);
   }
   if(objs.length<3) objs.push({t:'salle',cible:0,e:'cours',v:0});
   m.poste={debut:typeof mgmtCalAujourdhui==='function'?mgmtCalAujourdhui(m):0,fin:(typeof mgmtCalAujourdhui==='function'?mgmtCalAujourdhui(m):0)+MGMT_POSTE.duree,salaire:MGMT_POSTE.salaire,saison:1,obj:objs,conf:2,mi:false,hist:[]};
@@ -42,8 +61,8 @@ function mgmtPosteInit(m){
 }
 function mgmtPosteValeur(m,o){
   if(o.t==='manque') return o.e==='tenu'?1:0;
-  if(o.t==='lourd-top15') return (m.roster||[]).filter(f=>f&&f.div==='H-heavy'&&(mgmtDivisionRanking(m,f.div,'world')||[]).findIndex(r=>r.id===f.id)<15).length;
-  if(o.t==='champion-top5') return (m.roster||[]).some(f=>f&&mgmtChampionIds(m).has(f.id)&&(mgmtDivisionRanking(m,f.div,'world')||[]).findIndex(r=>r.id===f.id)<5)?1:0;
+  if(o.t==='lourd-top15') return (m.roster||[]).filter(f=>{const i=f&&f.div==='H-heavy'?(mgmtDivisionRanking(m,f.div,'world')||[]).findIndex(r=>r.id===f.id):-1;return i>=0&&i<o.cible;}).length;
+  if(o.t==='champion-top5') return (m.roster||[]).some(f=>{const i=f&&mgmtChampionIds(m).has(f.id)?(mgmtDivisionRanking(m,f.div,'world')||[]).findIndex(r=>r.id===f.id):-1;return i>=0&&i<o.cible;})?1:0;
   if(o.t==='rang-orgs') return mgmtPosteRang(m);
   if(o.t==='caisse') return m.treasury;
   if(o.t==='popularite') return Number.isFinite(m.pop)?m.pop:mgmtOrgProfil(m).popularite;
@@ -54,7 +73,7 @@ function mgmtPosteSoiree(m){
   const p=m&&m.poste; if(!p)return null;
   let positif=0,negatif=0;
   p.obj.forEach(o=>{const v=mgmtPosteValeur(m,o);o.v=v;
-    const atteint=o.t==='rang-orgs'?v<=o.cible:o.t==='caisse'?v>=o.cible:o.t==='popularite'?v>=o.cible:o.t==='manque'?v>0:v>0;
+    const atteint=mgmtPosteAtteint(m,o);
     if(atteint){if(o.e!=='tenu'&&o.e!=='fait')positif++;o.e='tenu';}else if(o.e!=='fait')o.e='cours';
   });
   if(m.treasury<0)negatif++;else if(m.treasury>0)positif++;

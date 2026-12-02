@@ -630,8 +630,9 @@ function mgmtRunEvent(m){
   if(!mgmtCardFull(m)&&!reduite) return null;
   /* Lot 2 T1 : chaque combat porte son emplacement (slot:'main'|'prelim')
      et la soirée joue la carte principale d'abord, puis les préliminaires. */
+  const places=mgmtCartePlaces(m);
   const booked=mgmtCardFights(m).map(f=>({a:f.a,b:f.b,slot:f.slot==='main'?'main':'prelim',
-    position:f.slot==='main'?Math.max(0,m.card.main.length-1-m.card.main.findIndex(x=>x===f)):null,
+    position:f.slot==='main'?places.findIndex(p=>p&&p.fight===f):null,
     title:f.title===true,rounds:mgmtBoutRounds(m,f),source:f}));
   /* ==== [ANCRE: MONDE_LOT58_T1_CHOC_COMBAT] — Monde lot 58 T1 ====
      Le champion invité prend le dernier emplacement principal de la soirée
@@ -774,7 +775,7 @@ function mgmtRunEvent(m){
   /* Une seule évaluation par soirée jouée, à la clôture : lit m.hist,
      m.facts et m.lastEvent.finance, n'ajoute m.defis qu'au premier succès.
      Un défi réussi ne se perd jamais. */
-  if(typeof mgmtDefisSoiree==='function'){ mgmtDefisSoiree(m); mgmtRangsInvalider(m);   /* l'évaluation lit des classements : le cache de rangs repart propre */ }
+  if(typeof mgmtDefisSoiree==='function'&&mgmtHorsPasse(m)){ mgmtDefisSoiree(m); mgmtRangsInvalider(m);   /* l'évaluation lit des classements : le cache de rangs repart propre */ }
   /* ==== [ANCRE: P7_T1_SALLE_PRIMES_CLOTURE] — Monde lot 44 T1 ====
      Les primes se choisissent sur les relevés de cette soirée seulement,
      puis la caisse paie ; E1 se lit après la prime, sur la recette nette.

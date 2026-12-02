@@ -132,23 +132,9 @@ keysRegister('mgmt_ceremonie',{ArrowLeft(){CL.mgmtCeremonieDeplacer(-1);},ArrowR
 /* ==== [ANCRE: FIDELITE_CARNET_PROGRESSION_20261028] — Progression lue, jamais attribuée par le carnet ==== */
 function mgmtCarnetProgressionContexte(m){
   if(typeof mgmtDefisContexte!=='function')return null;
-  const source=mgmtDefisContexte(m),passe=m&&m.passe;
+  const source=mgmtDefisContexte(m),ctx=mgmtDefisContexteJoueur(m),passe=m&&m.passe;
   const nHist=passe&&Number.isSafeInteger(passe.nHist)?passe.nHist:0;
-  const nFacts=passe&&Number.isSafeInteger(passe.nFacts)?passe.nFacts:0;
   const joueur=x=>!!(x.t&&x.t.p!==true&&x.i>=nHist);
-  const anciens=source.hist.filter((t,i)=>t&&(t.p===true||i<nHist)&&Number.isFinite(t.c));
-  const dernierAncien=anciens.length?Math.max(...anciens.map(t=>t.c)):null;
-  const ctx={...source,
-    m:{...m,eventsPlayed:typeof mgmtSoireesJoueur==='function'?mgmtSoireesJoueur(m):m.eventsPlayed},
-    hist:source.hist.map((t,i)=>joueur({t,i})?t:null),
-    soiree:source.soiree.filter(joueur),saison:source.saison.filter(joueur),
-    titleFacts:source.titleFacts.filter(joueur),
-    facts:source.facts.filter((f,i)=>{
-      if(!f)return false;
-      if(Number.isSafeInteger(f.fight))return joueur({t:source.hist[f.fight],i:f.fight});
-      return i>=nFacts&&(dernierAncien===null||(Number.isFinite(f.c)&&f.c>dernierAncien));
-    })
-  };
   // Les couronnements hérités établissent l'antériorité : leur première
   // défense sous le joueur reste une défense, pas un nouveau champion.
   const couronnes=new Set();let defenses=0,defensesSaison=0,nouveauxSaison=0;

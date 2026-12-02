@@ -76,7 +76,7 @@ function scr_mgmt_lendemain_cadre(){
   const presse=mgmtLendemainUneHtml(m);
   const chapeau=typeof mgmtLendemainDiscoursHtml==='function'?mgmtLendemainDiscoursHtml(m):'';
   return mfEcran(`<main class="mf-contenu ld66-screen ld79-screen" aria-label="Le lendemain de ${esc(nom)} ${esc(m.eventsPlayed)}"><section class="ld66-moments">${moments}</section><div class="ld66-lower">${mfPanneau(`${mgmtLendemainTitreHtml('CE QUE ÇA CHANGE POUR TOI')}<div class="ld79-scroll">${change}</div>`,'normal','ld66-change ld79-panel')}${mfPanneau(`<h2>CAGE HEBDO · LA UNE</h2><div class="ld79-scroll">${presse}${chapeau}</div>`,'normal','ld66-press ld79-panel')}${chiffres}</div></main>`,{barre:'jeu',courant:'resultats',prise:false,m,plaque:'Le lendemain',libelle:`${nom} Fight Night ${m.eventsPlayed}`,droiteHtml:enteteDroite,
-    touches:[{ks:['R'],t:'Revoir un moment',onclick:'CL.mgmtLendemainRevoirSelectionne()'},{ks:['↓'],t:'La suite',onclick:'CL.mgmtLendemainSuite()'},{ks:['Tab'],t:'Bloc suivant',onclick:'CL.mgmtLendemainSuite()'},{ks:['Entrée'],t:`Préparer ${nom} Fight Night ${m.eventsPlayed+1}`,jaune:true,onclick:'CL.mgmtLendemainNext()'}]});
+     touches:[{ks:['R'],t:'Revoir un moment',onclick:'CL.mgmtLendemainRevoirSelectionne()'},{ks:['↓'],t:'La suite',onclick:'CL.mgmtLendemainSuite()'},{ks:['Tab'],t:'Bloc suivant',onclick:'CL.mgmtLendemainSuite()'},{ks:['Entrée'],t:MGMT_LENDEMAIN_CONSULTATION?'Retour aux résultats':`Préparer ${nom} Fight Night ${m.eventsPlayed+1}`,jaune:true,onclick:MGMT_LENDEMAIN_CONSULTATION?'CL.mgmtLendemainResultats()':'CL.mgmtLendemainNext()'}]});
 }
 SCREENS.mgmt_lendemain=scr_mgmt_lendemain_cadre;
 
@@ -88,12 +88,16 @@ function scr_mgmt_lendemain_suite(){
   const nom=mgmtOrgNom(m);
   return mfEcran(`<main class="mf-contenu ld66-suite ld79-screen"><div class="ld3-suite-screen">${mgmtLendemainSuiteHtml(m)}</div></main>`,{
     barre:'jeu',courant:'resultats',prise:false,m,plaque:'Le lendemain',libelle:'La suite',droiteHtml:mgmtLendemainEnteteHtml(m),
-    touches:[{ks:['↑'],t:'Les trois moments',onclick:"CL.go('mgmt_lendemain')"},{ks:['Tab'],t:'Bloc suivant',onclick:"CL.mgmtLendemainBlocSuivant()"},{ks:['Entrée'],t:`Préparer ${nom} ${m.eventsPlayed+1}`,jaune:true,onclick:'CL.mgmtLendemainNext()'}]});
+     touches:[{ks:['↑'],t:'Les trois moments',onclick:"CL.go('mgmt_lendemain')"},{ks:['Tab'],t:'Bloc suivant',onclick:"CL.mgmtLendemainBlocSuivant()"},{ks:['Entrée'],t:MGMT_LENDEMAIN_CONSULTATION?'Retour aux résultats':`Préparer ${nom} ${m.eventsPlayed+1}`,jaune:true,onclick:MGMT_LENDEMAIN_CONSULTATION?'CL.mgmtLendemainResultats()':'CL.mgmtLendemainNext()'}]});
 }
 SCREENS.mgmt_lendemain_suite=scr_mgmt_lendemain_suite;
 /* ==== [FIN ANCRE] ==== */
 
+/* ==== [ANCRE: MGMT_LENDEMAIN_CONSULTATION] — Brief 002 ==== */
+let MGMT_LENDEMAIN_CONSULTATION=false;
 Object.assign(CL,{
+  mgmtLendemainConsulter(){ MGMT_LENDEMAIN_CONSULTATION=true; CL.go('mgmt_lendemain'); },
+  mgmtLendemainConsultationRetour(){ MGMT_LENDEMAIN_CONSULTATION=false; CL.go('mgmt_resultats'); },
   mgmtLendemainBlocSuivant(){
     const blocs=[...document.querySelectorAll('.ld79-screen .ld79-scroll')];
     if(!blocs.length) return;
@@ -111,6 +115,7 @@ Object.assign(CL,{
   /** Referme la soirée et ouvre la liste des résultats. */
   mgmtLendemainResultats(){
     if(!G||!G.mgmt) return;
+    if(MGMT_LENDEMAIN_CONSULTATION){ CL.mgmtLendemainConsultationRetour(); return; }
     const m=G.mgmt;
     mgmtAgendaActiver(m);
     mgmtAgendaSuivante(m);
@@ -122,9 +127,9 @@ Object.assign(CL,{
   },
 });
 keysRegister('mgmt_lendemain',{
-  '1'(){ CL.mgmtLendemainNext(); },
-  Enter(){ CL.mgmtLendemainNext(); },
-  Escape(){},
+  '1'(){ if(MGMT_LENDEMAIN_CONSULTATION) CL.mgmtLendemainConsultationRetour(); else CL.mgmtLendemainNext(); },
+  Enter(){ if(MGMT_LENDEMAIN_CONSULTATION) CL.mgmtLendemainConsultationRetour(); else CL.mgmtLendemainNext(); },
+  Escape(){ if(MGMT_LENDEMAIN_CONSULTATION) CL.mgmtLendemainConsultationRetour(); },
   r(){ CL.mgmtLendemainRevoirSelectionne(); },
   R(){ CL.mgmtLendemainRevoirSelectionne(); },
   ArrowDown(){ CL.mgmtLendemainSuite(); },
@@ -134,12 +139,13 @@ keysRegister('mgmt_lendemain_suite',{
   ArrowUp(){ CL.go('mgmt_lendemain'); },
   Tab(){ CL.mgmtLendemainBlocSuivant(); },
   Enter(e){
+    if(MGMT_LENDEMAIN_CONSULTATION){ CL.mgmtLendemainConsultationRetour(); return; }
     const cible=e&&e.target,summary=cible&&cible.closest&&cible.closest('.ld79-prelims>summary');
     if(summary){summary.parentElement.open=!summary.parentElement.open;return;}
     const bouton=cible&&cible.closest&&cible.closest('.ld79-resultat-corps>button');
     if(bouton){bouton.click();return;}
     CL.mgmtLendemainNext();
   },
-  Escape(){},
+  Escape(){ if(MGMT_LENDEMAIN_CONSULTATION) CL.mgmtLendemainConsultationRetour(); },
 });
 /* ==== [FIN ANCRE] ==== */

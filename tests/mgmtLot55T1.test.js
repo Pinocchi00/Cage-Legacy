@@ -203,7 +203,8 @@ test('Fidélité lot 85 — le carnet lit les succès enregistrés, garde ses ar
       const m=mgmtPasseGenerer('split',{soirees:3});G.mgmt=m;
       const host='<img src=x onerror=alert(1)>';
       m.hist.slice(0,4).forEach((t,i)=>{t.winner='A';t.a.name=i===0?host:'W'.repeat(27);m.facts.push({k:'title_fight',fight:i,div:t.a.div});});
-      m.defis={ok:{[MGMT_DEFIS[0].id]:{s:2}}};
+      // Décision R35 d'Anthony : un succès daté du passé hérité ne compte pas.
+      m.defis={ok:{[MGMT_DEFIS[0].id]:{s:m.passe.soirees+1}}};m.eventsPlayed=m.passe.soirees+1;
       const avant=JSON.stringify(m),seed=SEED,carnet=mgmtCarnetLire(m);
       const e=document.createElement('div');e.innerHTML=scr_mgmt_carnet();
       const archive=e.querySelector('details');archive.open=true;

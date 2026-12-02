@@ -84,7 +84,8 @@ test('Monde lot 57 T1 — l’écran relie la rivale, les raisons et les duels s
     const result=JSON.parse(w.eval(`(()=>{const m=G.mgmt; m.guerre={ev:[],rival:null,depuis:0}; const rows=mgmtGuerreClassement(m),id=rows.find(x=>!x.estSplit).id; m.guerre.ev=[{c:m.cycle,o:id,t:'pique',x:null,p:8}]; mgmtRivaleMettreAJour(m); const html=scr_mgmt_guerre(); return JSON.stringify({html,screen:SCREENS.mgmt_guerre()});})()`));
     assert.match(result.html,/LE CLASSEMENT DES HUIT/);
      assert.match(result.html,/TA RIVALE DU MOMENT/);
-     assert.match(result.html,/Juste devant/);
+      // Décision R32 d'Anthony (26/11) : le mouvement s'énonce « Devant <organisation> : <nom> · <rang>e ».
+      assert.match(result.html,/Devant\s+[^:]+:\s*[^·]+\s*·\s*\d+e/);
      // Décision : planches Uni* validées par Anthony ; l’écran suit la planche avec un libellé plus court pour tenir dans la colonne.
       assert.match(result.html,/Rang inchangé/);
      assert.ok(w.eval(`(()=>{const x=mgmtGuerreClassement(G.mgmt).find(y=>y.estSplit); return typeof x.mouvement==='number';})()`));
@@ -288,8 +289,9 @@ test('Monde lot 57 T1 — le tableau présente les sept colonnes de la maquette 
     const result=JSON.parse(w.eval(`(()=>{const html=scr_mgmt_guerre();return JSON.stringify({html,lignes:(html.match(/class="gu3-ligne/g)||[]).length});})()`));
     assert.equal(result.lignes,8);
     for(const titre of ['RANG','ORGANISATION','POP.','SALLE','NOTORIÉTÉ','PUISSANCE','ÉVOLUTION']) assert.ok(result.html.includes(titre),`colonne absente: ${titre}`);
-    assert.match(result.html,/juste devant\s*:/i);
-    assert.match(result.html,/juste derrière\s*:/i);
+     // Décision R32 d'Anthony (26/11) : les voisines sont nommées avec « Devant » et « Derrière ».
+     assert.match(result.html,/Devant\s+[^:]+:\s*[^·]+\s*·\s*\d+e/i);
+     assert.match(result.html,/Derrière\s+[^:]+:\s*[^·]+\s*·\s*\d+e/i);
      // Décision : planches Uni* validées par Anthony ; l’écran suit la planche avec un libellé plus court pour tenir dans la colonne.
       assert.match(result.html,/Rang inchangé/);
   }finally{w.close();}

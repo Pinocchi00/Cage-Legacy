@@ -66,15 +66,16 @@ test('T5 — la première arrivée : héritage avant la première soirée, semai
 
 /* ==== [ANCRE: TEST_MGMT_PRESENTATION_ACCUEIL_ROUTE] — Monde lot 3 T5 ==== */
 /* Fiche T5 §4 et décision §12 : les actifs internes ouvrent T2, extérieurs/retraités restent en fiche. */
-test('T4 — chaque nom affiché ouvre la présentation du bon combattant actif', () => {
+/* Décision R6 d’Anthony, 26/11 : chaque nom de l’Accueil ouvre la fiche du combattant. */
+test('T4 — chaque nom affiché ouvre la fiche du bon combattant (décision R6 d’Anthony, 26/11)', () => {
   const w=ouverte();
   const r=res(w,`const m=G.mgmt; ${apres}
     const ids=m.roster.filter(f=>!mgmtIsRetired(f)).slice(0,2).map(f=>f.id); for(const id of ids) m.facts.push({k:'injury',a:id,c:m.cycle});
     render(); const c=mgmtAccueilContenu(m); const noms=[...document.querySelectorAll('.mf-ac-nom')];
     const premier=noms[0]; const attendu=(/mgmtAccueilNom\\('([^']+)'\\)/.exec(premier.getAttribute('onclick'))||[])[1];
     const nomAffiche=premier.textContent; premier.click();
-    return {lies:c.passe.length,noms:noms.length,ecran:G.screen,sujet:mgmtPresentationCadre().ids[0],attendu,bon:mgmtFighterById(m,attendu).name===nomAffiche};`);
-  assert.ok(r.lies>=1&&r.noms>=1); assert.equal(r.ecran,'mgmt_presentation_combattant'); assert.equal(r.sujet,r.attendu); assert.equal(r.bon,true);
+    return {lies:c.passe.length,noms:noms.length,ecran:G.screen,sujet:MGMT_FICHE.id,attendu,bon:mgmtFighterById(m,attendu).name===nomAffiche};`);
+  assert.ok(r.lies>=1&&r.noms>=1); assert.equal(r.ecran,'mgmt_fiche'); assert.equal(r.sujet,r.attendu); assert.equal(r.bon,true);
 });
 
 /* ==== [ANCRE: ACCUEIL_DEMANDE_ACTION_TEST] — Monde lot 12 T2 ==== */

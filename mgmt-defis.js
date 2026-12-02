@@ -93,6 +93,28 @@ function mgmtDefisContexte(m){
   return {m,hist,cycle,soiree,saison,facts,titleFacts,comptes,finance:m&&m.lastEvent&&m.lastEvent.finance?m.lastEvent.finance:null};
 }
 
+/* ==== [ANCRE: DEFIS_CONTEXTE_JOUEUR] — Brief 004-c ==== */
+/** Contexte des seuls faits accomplis depuis l'arrivée. */
+function mgmtDefisContexteJoueur(m){
+  const source=mgmtDefisContexte(m),passe=m&&m.passe;
+  const nHist=passe&&Number.isSafeInteger(passe.nHist)?passe.nHist:0;
+  const nFacts=passe&&Number.isSafeInteger(passe.nFacts)?passe.nFacts:0;
+  const joueur=x=>!!(x.t&&x.t.p!==true&&x.i>=nHist);
+  const anciens=source.hist.filter((t,i)=>t&&(t.p===true||i<nHist)&&Number.isFinite(t.c));
+  const dernierAncien=anciens.length?Math.max(...anciens.map(t=>t.c)):null;
+  return {...source,
+    m:{...m,eventsPlayed:typeof mgmtSoireesJoueur==='function'?mgmtSoireesJoueur(m):m.eventsPlayed},
+    hist:source.hist.map((t,i)=>joueur({t,i})?t:null),
+    soiree:source.soiree.filter(joueur),saison:source.saison.filter(joueur),
+    titleFacts:source.titleFacts.filter(joueur),
+    facts:source.facts.filter((f,i)=>{
+      if(!f)return false;
+      if(Number.isSafeInteger(f.fight))return joueur({t:source.hist[f.fight],i:f.fight});
+      return i>=nFacts&&(dernierAncien===null||(Number.isFinite(f.c)&&f.c>dernierAncien));
+    })
+  };
+}
+
 /** Le vainqueur d'un combat de m.hist, ou null (nul, ligne illisible). Pur. */
 function mgmtDefisVainqueur(t){
   if(!t||(t.winner!=='A'&&t.winner!=='B')) return null;
@@ -248,7 +270,7 @@ function mgmtDefiReussi(m,id){
   const d=mgmtDefisTrouver(id);
   if(!d||!d.test||!MGMT_DEFIS_TESTS[d.test.type]) return false;
   let ctx=null;
-  try{ ctx=mgmtDefisContexte(m); }catch(_){ return false; }
+  try{ ctx=mgmtDefisContexteJoueur(m); }catch(_){ return false; }
   try{ return !!MGMT_DEFIS_TESTS[d.test.type](ctx,d.test); }catch(_){ return false; }
 }
 
@@ -277,7 +299,8 @@ function mgmtDefisSoiree(m){
 function mgmtDefisListe(m){
   return MGMT_DEFIS.map(d=>{
     const v=m&&m.defis&&m.defis.ok?m.defis.ok[d.id]:null;
-    const ok=!!v;
+    const passe=m&&m.passe&&Number.isSafeInteger(m.passe.soirees)?m.passe.soirees:0;
+    const ok=!!v&&!(passe>0&&Number.isSafeInteger(v.s)&&v.s<=passe);
     return {id:d.id,titre:d.titre,texte:d.texte,famille:d.famille,ok,s:ok&&Number.isSafeInteger(v.s)?v.s:null};
   });
 }
