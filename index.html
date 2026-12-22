@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#211B1E"/><title>Cage Legacy</title>
+<style>
+/* ==== [ANCRE: MGMT_LOT4_FIDELITE_POLICES] — Lot 4 fidélité : les caractères
+   des maquettes 02/05 sont embarqués pour rester disponibles hors ligne.
+   Saira Condensed n'a pas d'italique distinct : le navigateur l'incline. ==== */
+@font-face{font-family:'Saira';src:url('fonts/saira-latin.woff2?v=lot4fidelite02') format('woff2');font-weight:300 600;font-display:swap}
+@font-face{font-family:'Saira';src:url('fonts/saira-ext.woff2?v=lot4fidelite02') format('woff2');font-weight:300 600;font-display:swap;unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-500-latin.woff2?v=lot4fidelite02') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-500-ext.woff2?v=lot4fidelite02') format('woff2');font-weight:500;font-display:swap;unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-600-latin.woff2?v=lot4fidelite02') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-600-ext.woff2?v=lot4fidelite02') format('woff2');font-weight:600;font-display:swap;unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-700-latin.woff2?v=lot4fidelite02') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-700-ext.woff2?v=lot4fidelite02') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-800-latin.woff2?v=lot4fidelite02') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Saira Condensed';src:url('fonts/condensed-800-ext.woff2?v=lot4fidelite02') format('woff2');font-weight:800;font-display:swap;unicode-range:U+0100-02FF,U+0304,U+0308,U+0329,U+1E00-1EFF,U+2020,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<script>
+window.onerror = function(msg, url, line) {
+  try {
+    var b = document.getElementById('fatal-err');
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'fatal-err';
+      b.style = 'position:fixed;top:10px;left:10px;right:10px;background:#9C2C1E;color:#F5EFE0;padding:16px;border:2px solid #E8442F;z-index:999999;font-family:sans-serif;font-size:14px;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,0.8);';
+      if (document.body) document.body.appendChild(b);
+      else window.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(b); });
+    }
+    b.innerHTML = '<b style="font-size:16px">Erreur de chargement</b><p style="margin:8px 0;font-size:12px;font-family:monospace">' + (msg || 'Erreur') + '<br>' + (url ? url.split('/').pop() : '') + ':' + line + '</p><button onclick="if(confirm(\'Réinitialiser la carrière en cours ? Le Panthéon sera conservé.\')){try{if(typeof wipe===\'function\'){wipe();}else{localStorage.removeItem(\'cage-legacy-v3\');localStorage.removeItem(\'cage-legacy-v3_backup\');}}catch(e){}location.reload(true);}" style="padding:8px 12px;background:#F5EFE0;color:#14100B;border:none;font-weight:bold;cursor:pointer">Réinitialiser ma carrière</button>';
+  } catch(e) {}
+};
+</script>
+<style>
+/* CAGE LEGACY — registre d'archives, thème sombre, contraste renforcé pour
+   une lisibilité maximale (y compris en plein soleil) */
+:root{
+ --bg:var(--mgmt-plum-deep); --panel:var(--mgmt-plum); --panel2:var(--mgmt-panel); --line:var(--mgmt-edge);
+ --text:var(--mgmt-ink); --muted:var(--mgmt-secondary); --faint:var(--mgmt-secondary);
+ --blood:var(--mgmt-red); --blood-d:var(--mgmt-plum-deep); --gold:var(--mgmt-yellow); --gold-d:var(--mgmt-yellow);
+ --sage:var(--mgmt-yellow);
+ --frost:var(--mgmt-secondary); --frost-d:var(--mgmt-secondary);
+ --r:0px; --maxw:560px;
+ /* ==== [ANCRE: V2_TOKENS_SEMANTIQUES] — bug de fond (V2-02) : --win valait
+    un BEIGE en mode Faith (#B8B29C, cf. faith-skin plus bas dans
+    l'historique), parce que --win/--loss sont des tokens d'IDENTITÉ
+    (repeints par chaque skin) alors qu'ils servent aussi de tokens de SENS
+    (victoire/défaite) lus par le reste du code (cartes de juges, deltas,
+    bilan annuel). Un skin qui change son identité chromatique change donc
+    accidentellement ce que "positif" veut dire. --pos/--neg/--warn sont
+    une couche neuve, jamais repeinte pour porter une IDENTITÉ (jamais
+    utilisée comme --gold/--blood le sont, uniquement pour du sens) :
+    victoire, round gagné, attribut en hausse, gain → --pos ; défaite,
+    round perdu, attribut en baisse, blessure → --neg ; risque, seuil,
+    avertissement → --warn. --win/--loss deviennent de simples ALIAS pour
+    ne rien casser dans le code existant qui les lit encore. ==== */
+ --pos:var(--mgmt-yellow); --neg:var(--mgmt-danger-ink); --warn:var(--mgmt-yellow);
+ --win:var(--pos); --loss:var(--neg);
+  /* ==== [ANCRE: MGMT_LOT4_T1_TOKENS] — Lot 4 T1, corrigé par fidélité
+     maquettes 02/05 : couleurs, polices et octogone relevés sur les fichiers. ==== */
+  --mgmt-plum:#2B2327; --mgmt-plum-top:#3B2F33; --mgmt-plum-deep:#211B1E;
+  --mgmt-panel:color-mix(in srgb,var(--mgmt-ink) 7%,transparent); --mgmt-edge:color-mix(in srgb,var(--mgmt-ink) 16%,transparent);
+  --mgmt-panel-soft:color-mix(in srgb,var(--mgmt-ink) 6%,transparent);
+  --mgmt-ink:#FFF8EE; --mgmt-secondary:#D9CCC0; --mgmt-tertiary:#D9CCC0;
+  --mgmt-yellow:#FFC83D; --mgmt-red:#E5322D;
+  --mgmt-font-display:'Saira Condensed','Arial Narrow',sans-serif;
+  --mgmt-font-body:'Saira','Segoe UI',sans-serif;
+  --mgmt-octagon:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+  /* ==== [ANCRE: LOT4_T8A_JETONS_COMMUNS] — T8a : la carrière consomme
+     le même socle que le management. Le rouge des aplats reste celui des
+     maquettes ; sa variante de texte est éclaircie pour le contraste AA. ==== */
+  --mgmt-dark-ink:#1F1A1D;
+  --mgmt-danger-ink:color-mix(in srgb,var(--mgmt-red) 40%,var(--mgmt-ink));
+  --mgmt-cut:polygon(0 0,94% 0,100% 18%,100% 100%,0 100%);
+  --mgmt-size-body:18px; --mgmt-size-section:20px; --mgmt-size-name:34px; --mgmt-size-title:64px;
+  --mgmt-background:radial-gradient(ellipse 900px 600px at 50% 0%,color-mix(in srgb,var(--mgmt-yellow) 16%,transparent),transparent 70%),linear-gradient(180deg,var(--mgmt-plum-top),var(--mgmt-plum) 55%,var(--mgmt-plum-deep));
+}
+/* ==== [ANCRE: FAITH_PAPIER_OBJET] — le crème d'origine (#E4DFD3) était bon,
+   juste appliqué à la mauvaise échelle : posé sur TOUT le mode, il n'était
+   plus qu'une couleur de fond parmi d'autres. Réservé à UN SEUL objet
+   diégétique — la coupure de presse annuelle et l'épilogue — il redevient
+   un événement visuel attendu : un objet physique posé sur l'écran noir,
+   pas l'écran lui-même. Le bloc redéfinit les tokens de couleur en local
+   (le crème et son texte sombre, mêmes valeurs que l'ancienne palette
+   papier, déjà auditées AA — cf. l'historique de FAITH_CONTRAST_AUDIT
+   avant cette refonte) : tout élément qui lit var(--text)/var(--gold)/etc.
+   à l'intérieur du bloc en hérite automatiquement, sans dupliquer les
+   styles de chaque écran. Légère rotation et ombre portée : un objet posé,
+   pas un panneau aligné à la grille. ==== */
+/* ==== [CORRECTIF V2-01 point 5] — #E4DFD3 dénotait à peine sur le fond
+   nuit (#100E0C), mais ne dénote plus DU TOUT sur le nouveau fond papier
+   (#E8E2D4, valeur quasi identique) : l'objet diégétique disparaissait
+   dans la page. Fond éclairci à #F1ECE0 (~1,15:1 avec #E8E2D4 : l'objet se
+   détache sans trancher), bordure + rotation + ombre déjà en place
+   suffisent à le distinguer sur le fond nuit, bien plus sombre. ==== */
+.faith-paper{
+  /* T8a : l'objet garde sa disposition, mais prend les jetons communs. */
+  --bg:var(--mgmt-plum-deep); --panel:var(--mgmt-plum); --panel2:var(--mgmt-panel); --line:var(--mgmt-edge);
+  --text:var(--mgmt-ink); --muted:var(--mgmt-secondary); --faint:var(--mgmt-secondary);
+  --gold:var(--mgmt-yellow); --gold-d:var(--mgmt-yellow); --sage:var(--mgmt-yellow);
+  --blood:var(--mgmt-red); --blood-d:var(--mgmt-plum-deep);
+  --f-red-hi:var(--mgmt-danger-ink);
+  /* V2-02 : repeint --pos/--neg (jamais --win/--loss directement, cf. ANCRE
+     V2_TOKENS_SEMANTIQUES) pour son propre fond clair, comme faith-papier. */
+  --pos:var(--mgmt-yellow); --neg:var(--mgmt-danger-ink); --warn:var(--mgmt-yellow);
+  background:var(--bg); color:var(--text); font-family:'Fraunces',Georgia,serif;
+  padding:24px 20px; border:1px solid var(--line);
+  box-shadow:0 14px 34px rgba(0,0,0,.55); transform:rotate(-.4deg);
+}
+/* ==== [FIN ANCRE] ==== */
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);overscroll-behavior-y:none}
+body{color:var(--text);font-family:'Fraunces',Georgia,serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;
+ /* dégradé rouge -> jaune, sombre et moody (pas un fond clair délavé) */
+ background:linear-gradient(135deg,#661814 0%,#2A120A 35%,#34220A 65%,#66460F 100%);
+ background-attachment:fixed;transition:background .22s,color .22s;position:relative;min-height:100vh}
+/* ==== [ANCRE: MGMT_LOT1E_CONFINEMENT] — Lot 1e-1 (remplace MGMT_LOT1B_CHARTE) :
+   le fond d'origine ci-dessus est restauré à l'exact pour tout le jeu. Le
+   traitement du bureau est confiné au mode bureau : body.mgmt neutralise les
+   marges autour d'#app.mgmt au ton du bas du dégradé zénithal (repeint au
+   lot 4 T1), pour que le fond d'origine ne fuite jamais sur écran large. ==== */
+body.mgmt{background:var(--mgmt-plum-deep)}
+/* grain fin résiduel — discret, le Glass fait le gros du travail visuel */
+body::after{
+ content:'';position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.03;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* zones de pouce mobiles : cible tactile minimale sur les éléments de liste */
+.opp,.glass{min-height:64px;margin-bottom:8px}
+.opp:hover{border-color:var(--gold-d);background:rgba(255,255,255,.10)}
+/* Chevron animé pour les blocs dépliables (Panthéon du combattant, écran de
+   retraite) — signale clairement qu'un élément .opp utilisé en <summary> est
+   interactif, au-delà du simple curseur pointer. */
+details>summary{outline:none}
+details>summary::-webkit-details-marker{display:none}
+details[open]>summary span[style*="font-size:18px"]{transform:rotate(90deg);display:inline-block;transition:transform .15s}
+#app{max-width:var(--maxw);margin:0 auto}
+.scr{padding:16px 15px 40px;animation:fade .32s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes fade{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}}
+/* ==== [ANCRE: SCR_RUPTURE] — gabarit "Frankenstein" (ui-04, Faith), écrans
+   qui rompent volontairement avec le layout par défaut de .scr (résolue/
+   non-résolue du même écran + la coupure de presse annuelle). Une seule
+   classe pour les trois occurrences plutôt que la même chaîne de style
+   recopiée : l'invariant "seules ces occurrences cassent le gabarit"
+   devient comptable (grep -c 'scr-rupture'). ==== */
+.scr-rupture{max-width:560px;margin:0 auto;min-height:90vh;display:flex;flex-direction:column;justify-content:center;background:var(--panel2)}
+/* ==== [ANCRE: BOSSRUN_MISE_EN_SCENE] — ajout #3 (24 ajouts, 12/08/2026) :
+   animation d'entrée intimidante pour le reveal du boss (scr_boss_reveal,
+   ui-04) — zoom d'impact + flash oxblood, se substitue à l'animation .fade
+   standard de .scr (même durée de base, juste un peu plus marquée). ==== */
+.boss-reveal-in{animation:bossRevealIn .45s cubic-bezier(.15,.8,.2,1.2)}
+@keyframes bossRevealIn{0%{opacity:0;transform:scale(1.12)}45%{opacity:1}60%{filter:brightness(1.6) saturate(1.3)}100%{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.boss-reveal-in{animation:none}}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: DA_STAGGER] — apparition échelonnée des listes. Chaque enfant
+   direct de .stagger reprend l'animation fade ci-dessus mais avec un délai
+   croissant (45ms/élément, plafonné à 10) : à appliquer sur le conteneur
+   d'une liste de cartes (adversaires, palmarès, compétences...) sans toucher
+   aux cartes elles-mêmes. ==== */
+.stagger>*{animation:fade .32s cubic-bezier(.2,.9,.25,1.15) both}
+.stagger>*:nth-child(1){animation-delay:0ms}
+.stagger>*:nth-child(2){animation-delay:45ms}
+.stagger>*:nth-child(3){animation-delay:90ms}
+.stagger>*:nth-child(4){animation-delay:135ms}
+.stagger>*:nth-child(5){animation-delay:180ms}
+.stagger>*:nth-child(6){animation-delay:225ms}
+.stagger>*:nth-child(7){animation-delay:270ms}
+.stagger>*:nth-child(8){animation-delay:315ms}
+.stagger>*:nth-child(9){animation-delay:360ms}
+.stagger>*:nth-child(n+10){animation-delay:405ms}
+@media(prefers-reduced-motion:reduce){.stagger>*{animation:none}}
+.disp{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0}
+.disp.big{font-size:clamp(40px,13vw,58px);font-weight:700}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);font-size:15px;max-width:400px;margin:10px auto 20px}
+.lede.small{font-size:13.5px;margin:6px 0 16px}
+h2.disp{font-size:24px;margin-bottom:12px}
+.center{text-align:center}.muted{color:var(--muted)}.gold{color:var(--gold)}.loss{color:var(--loss)}.blood{color:var(--blood)}.sage{color:var(--sage)}.small{font-size:13px}.mb{margin-bottom:8px}.mt{margin-top:10px}
+.intro{padding-top:12vh;position:relative}
+.card{background:transparent;border:none;border-top:2px solid var(--line);border-bottom:2px solid var(--line);border-radius:0;padding:16px 0;margin:-1px 0}
+.card.gold-b{border-color:var(--gold);background:transparent}
+/* GLASS PRONONCÉ — flou marqué, saturation, reflet diagonal façon "Liquid Glass" */
+.glass{
+ position:relative;overflow:hidden;
+ background:rgba(255,255,255,.05);
+ -webkit-backdrop-filter:blur(44px) saturate(220%) brightness(1.12);backdrop-filter:blur(44px) saturate(220%) brightness(1.12);
+ border:1px solid rgba(255,255,255,.30);
+ border-top-color:rgba(255,255,255,.55);
+ box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 24px 52px -18px rgba(0,0,0,.82),0 3px 10px rgba(0,0,0,.55);
+}
+.glass::before{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:
+   linear-gradient(125deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 22%,transparent 45%),
+   linear-gradient(15deg,transparent 60%,rgba(255,255,255,.06) 100%);
+}
+.glass::after{
+ content:'';position:absolute;top:0;left:8%;right:8%;height:1px;z-index:2;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.65) 50%,transparent);
+}
+/* ==== [ANCRE: CORRECTIF_CLASSE_RAISE_MANQUANTE] — .raise était référencée
+   3 fois (affiche de combat, victoire All-Stars, carte de dominance en
+   arène) sans jamais avoir de règle CSS : ces moments-clés ne se
+   distinguaient en rien d'une carte .glass ordinaire. Approfondit
+   uniquement l'ombre déjà définie par .glass (mêmes teintes de noir), pour
+   donner aux moments forts le relief que le code annonçait déjà. ==== */
+.glass.raise{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 32px 70px -18px rgba(0,0,0,.9),0 6px 18px rgba(0,0,0,.6)}
+/* ==== [ANCRE: TEST_GRAIN_TEXTURE] — texture de grain, test isolé à une seule
+   carte (championBadgeCard) avant tout déploiement plus large. SVG
+   feTurbulence en data-URI : pas d'asset externe, pas de requête réseau.
+   Opacité très faible (.05) + mix-blend-mode:overlay pour rester un
+   "grain de pellicule" discret, jamais un obstacle à la lecture du texte
+   dessus (les éléments internes de la carte restent au-dessus via z-index,
+   même logique que .glass::before déjà en place). ==== */
+.grain{position:relative}
+.grain::after{
+ content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.05;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.opp{
+ position:relative;overflow:hidden;
+ background:var(--panel2);
+ border:1px solid var(--line);
+ border-radius:0;padding:13px;margin:10px 0;cursor:pointer;transition:border-color .12s,transform .05s,background .12s;
+}
+/* ==== [ANCRE: CORRECTIF_BASCULE_GAUNTLET_SANS_RETOUR] — pactToggleBlock() et
+   atRiskToggleBlock() sont cliquables (onclick sur la div) mais stylées en
+   dur exactement comme les cartes d'info passives voisines (contrat,
+   cagnotte, séquelles) : rien ne distinguait au repos ni au survol une vraie
+   décision d'un simple readout. Même transition et même retour que .opp,
+   déjà le langage établi pour tout élément cliquable du jeu. ==== */
+.toggle-card{transition:border-color .12s,background .12s,transform .05s;cursor:pointer}
+.toggle-card:hover{background:rgba(255,255,255,.06)}
+.toggle-card:active{transform:scale(.985) translateY(1px)}
+/* motion-wash — traînée diagonale teintée --blood, jamais un aplat */
+.mwash{background-image:
+ repeating-linear-gradient(115deg, transparent 0 18px, color-mix(in srgb, var(--blood) 8%, transparent) 18px 20px),
+ linear-gradient(115deg, color-mix(in srgb, var(--blood) 12%, transparent) 0%, transparent 45%);
+}
+.card.gold-b{padding:16px;background:var(--panel2)}
+.hr{height:1px;background:var(--line);border:0;margin:11px 0}
+.tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--muted);border-radius:0;padding:4px 10px;font-weight:bold}
+.tag.gold{color:var(--gold);border-color:var(--gold-d)}
+.tag.blood{color:var(--loss);border-color:var(--blood-d)}
+/* ==== [ANCRE: DA_COMPONENTS] — porté fidèlement de mockup-da-v3.html : mêmes
+   proportions, même hiérarchie typographique. --gold joue le rôle de --hot du
+   mockup (accent piloté par thème), on ne renomme aucune variable existante. ==== */
+.meta-strip{display:flex;gap:16px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;position:relative;z-index:2;margin-bottom:14px;flex-wrap:wrap}
+.meta-strip b{color:var(--text);display:block;font-weight:600;margin-top:1px}
+.meta-strip>div>span{display:block;opacity:.75}
+.hero-name{position:relative;z-index:2;font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(30px,9vw,42px);line-height:.92;letter-spacing:-.015em;text-transform:uppercase;margin-top:2px}
+.hero-name em{display:block;font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:16px;color:var(--gold);letter-spacing:0;text-transform:none;margin-top:4px}
+.tagrow{display:flex;gap:8px;margin-top:10px;position:relative;z-index:2;flex-wrap:wrap}
+.tag2{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text);border:1px solid var(--faint);padding:4px 9px;background:var(--panel2)}
+.tag2.hot{color:var(--gold);border-color:var(--gold-d)}
+.stat-band{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);position:relative;z-index:2}
+.stat-big{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(32px,10vw,48px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat-big.hot{color:var(--gold)}
+.stat-lbl{font-size:9.5px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;display:block;margin-top:3px}
+.duel2{display:flex;align-items:center;margin:14px 0;position:relative;z-index:2}
+.duel2 .side{flex:1;text-align:center}
+.duel2 .num{font-family:'Oswald',sans-serif;font-weight:700;font-size:32px}
+.duel2 .num.a{color:var(--win)}
+.duel2 .num.b{color:var(--muted)}
+.duel2 .num.dn{color:var(--loss)}
+.duel2 .sep{font-family:'Fraunces',serif;font-style:italic;font-size:12px;color:var(--faint);padding:0 12px}
+.narr blockquote{position:relative;z-index:2;font-family:'Fraunces',serif;font-style:italic;font-size:15.5px;line-height:1.45;color:var(--text)}
+.narr cite{position:relative;z-index:2;display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-style:normal}
+/* ==== [FIN ANCRE] ==== */
+button{font-family:'Oswald',sans-serif;cursor:pointer;border:0;border-radius:0;font-size:16px;letter-spacing:.05em}
+.btn{display:block;width:100%;text-align:center;background:transparent;color:var(--text);border:1px solid var(--line);padding:14px;margin:9px 0;text-transform:uppercase;font-weight:500;transition:all .1s}
+.btn:hover,.btn:active{background:var(--text);color:var(--bg)}
+.btn.primary,.btn.gold{position:relative;overflow:hidden;-webkit-backdrop-filter:blur(44px) saturate(220%) brightness(1.12);backdrop-filter:blur(44px) saturate(220%) brightness(1.12);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 20px 45px -16px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.5)}
+.btn.primary::before,.btn.gold::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(125deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.08) 22%,transparent 45%),linear-gradient(15deg,transparent 60%,rgba(255,255,255,.06) 100%)}
+.btn.primary,.btn.gold{transition:transform .08s ease,box-shadow .08s ease}
+.btn.primary:active,.btn.gold:active{transform:scale(.97) translateY(1px)}
+.btn.primary{background:var(--blood);color:#fff;border-color:var(--blood)}
+.btn.primary:hover{background:#fff;color:var(--blood);border-color:var(--blood)}
+.btn.gold{background:linear-gradient(160deg,#F4D580 0%,var(--gold) 45%,var(--gold-d) 100%);color:#241c12;border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--muted);font-size:13px;letter-spacing:.12em;padding:11px}
+.g2{display:flex;gap:9px}.g2>*{flex:1;margin:9px 0}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.bar .eyebrow{line-height:1.4}
+.rarity-guide{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:12px;margin-top:16px;border-top:1px dotted var(--line);font-size:11px}
+.rarity-guide span{display:flex;align-items:center;gap:4px;font-family:'JetBrains Mono';color:var(--muted)}
+.rarity-guide i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* ==== [ANCRE: ALBUM_LEGEND_STYLE] — Panthéon en "carte à collectionner" :
+   coin de palier (legendTierColor, state.js) partagé entre la tuile de
+   liste (.leg-tcard, scr_hof) et la grande carte de fiche (.leg-hero-card,
+   scr_legend_detail) — même vocabulaire, deux échelles. ==== */
+.leg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.leg-tcard{background:var(--panel2);border:1px solid var(--line);padding:12px;position:relative;overflow:hidden;cursor:pointer}
+.leg-tcard.goat{box-shadow:0 0 0 1px var(--gold),0 0 18px rgba(230,185,58,.25)}
+.leg-tcard .tier-corner{position:absolute;top:0;right:0;width:30px;height:30px;background:var(--tc);clip-path:polygon(100% 0,0 0,100% 100%)}
+.leg-tcard .tier-lbl{font-family:'JetBrains Mono';font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.leg-tcard .nm{font-family:'Oswald';font-size:12.5px;text-transform:uppercase;line-height:1.18;margin-top:3px;position:relative;z-index:1}
+.leg-tcard .rec{font-family:'JetBrains Mono';font-size:17px;margin-top:9px;position:relative;z-index:1}
+.leg-tcard .stickers{display:flex;gap:3px;margin-top:6px;font-size:12px;position:relative;z-index:1}
+.leg-tcard .holo{position:absolute;inset:0;pointer-events:none}
+.leg-hero-card{position:relative;overflow:hidden;background:var(--panel2);border:1px solid var(--line);padding:20px 16px;margin-bottom:16px}
+.leg-hero-card .tier-corner-lg{position:absolute;top:0;right:0;width:58px;height:58px;background:var(--tc);clip-path:polygon(100% 0,0 0,100% 100%)}
+.leg-hero-card .tier-lbl-lg{position:relative;z-index:1;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.15em;color:var(--tc);text-transform:uppercase}
+.leg-hero-card .holo{position:absolute;inset:0;pointer-events:none}
+.leg-hero-card .stickers-lg{display:flex;gap:6px;font-size:17px;position:relative;z-index:1}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: SUCCES_VITRINE_DIRECTE] — même vocabulaire visuel que
+   .shop-rail/.shop-tile (Boutique), dupliqué sous un nom générique .gal-*
+   pour être réutilisé sur l'écran Succès sans coupler les deux écrans ni
+   risquer de régression sur la Boutique déjà livrée. ==== */
+.gal-rail-title{font-family:'Oswald';font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.gal-rail-title span.n{font-family:'JetBrains Mono';font-size:11px;color:var(--faint);font-weight:400;letter-spacing:.05em}
+.gal-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:0 -15px;padding-left:15px;padding-right:15px;scrollbar-width:none}
+.gal-rail::-webkit-scrollbar{display:none}
+.gal-tile{flex:0 0 128px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.14);position:relative;padding:11px 10px 9px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:118px}
+.gal-tile .glow{position:absolute;inset:0;pointer-events:none;box-shadow:0 0 24px -4px var(--gc) inset}
+.gal-tile .ico{font-size:16px;position:relative;z-index:1}
+.gal-tile .nm{font-family:'Oswald';font-size:12px;text-transform:uppercase;line-height:1.2;position:relative;z-index:1;margin-top:4px}
+.gal-tile .base{border-top:1px solid var(--gc);margin-top:7px;padding-top:5px;position:relative;z-index:1;font-family:'JetBrains Mono';font-size:10.5px;color:var(--gc);font-weight:700}
+.gal-tile.owned .base{color:var(--sage)}
+.gal-tile.locked{background:rgba(255,255,255,.02)}
+.gal-tile.locked .nm,.gal-tile.locked .ico{opacity:.4}
+.gal-tile .preview-hint{font-family:'JetBrains Mono';font-size:8.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;position:relative;z-index:1;margin-top:3px}
+/* ==== [FIN ANCRE] ==== */
+   validée) : rails horizontaux par catégorie plutôt qu'une liste verticale,
+   chaque objet sur un socle dont la couleur porte la rareté (RAR_COLORS,
+   déjà la palette du Codex de compétences). Un objet non possédé et hors de
+   portée passe derrière une vitre embuée (filtre + cadenas) plutôt que
+   d'être simplement grisé — l'absence se voit comme une case vide de vitrine,
+   pas comme un bouton désactivé. ==== */
+.shop-rail-title{font-family:'Oswald';font-size:14px;text-transform:uppercase;letter-spacing:.03em;margin:14px 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.shop-rail-title span.n{font-family:'JetBrains Mono';font-size:11px;color:var(--faint);font-weight:400;letter-spacing:.05em}
+.shop-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:0 -15px;padding-left:15px;padding-right:15px;scrollbar-width:none}
+.shop-rail::-webkit-scrollbar{display:none}
+/* ==== [ANCRE: CORRECTIF_BOUTIQUE_COMPACTE] — bug remonté : la boutique
+   était "très très longue" à défiler — les 7 rails (6 catégories du
+   catalogue + Marché noir) dominaient la hauteur totale de l'écran, chacun
+   payant min-height:150px + une marge de titre de 22px, quel que soit le
+   contenu réel des tuiles. Ce point de style est PARTAGÉ par tous les rails
+   (shop-rail-title/.shop-tile) — un seul réglage compacte donc l'écran
+   entier d'un coup, catalogue et Marché noir compris. ==== */
+.shop-tile{flex:0 0 138px;background:rgba(255,255,255,.045);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.14);position:relative;padding:10px 8px 8px;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:126px}
+/* ==== [FIN ANCRE] ==== */
+.shop-tile .glow{position:absolute;inset:0;pointer-events:none;box-shadow:0 0 26px -4px var(--gc) inset}
+.shop-tile .nm{font-family:'Oswald';font-size:13px;text-transform:uppercase;line-height:1.2;position:relative;z-index:1}
+.shop-tile .base{border-top:1px solid var(--gc);margin-top:8px;padding-top:6px;position:relative;z-index:1}
+.shop-tile .price{font-family:'JetBrains Mono';font-size:12px;color:var(--gc);font-weight:700;background:none;border:0;padding:0;width:auto;text-align:left}
+.shop-tile.owned .price{color:var(--sage)}
+.shop-tile .rar-lbl{font-family:'JetBrains Mono';font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;position:relative;z-index:1}
+.shop-tile.locked{background:rgba(255,255,255,.02)}
+.shop-tile.locked .nm,.shop-tile.locked .rar-lbl{opacity:.4}
+.shop-tile.locked .lock-ico{position:absolute;top:9px;right:9px;font-size:11px;opacity:.55;z-index:1}
+.shop-tile.locked .frost{position:absolute;inset:0;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background:rgba(20,16,11,.35)}
+.shop-preview-hint{font-family:'JetBrains Mono';font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;position:relative;z-index:1}
+/* ==== [FIN ANCRE] ==== */
+.bar .x{cursor:pointer;font-size:15px}
+.fld{margin:12px 0}.fld label{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.fld input{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:var(--r);font-family:'Fraunces',serif;font-size:16px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.02em;padding:9px 13px;border:1px solid var(--line);border-radius:0;background:var(--panel2);color:var(--muted)}
+.pill.on{background:var(--blood);color:#fff;border-color:var(--blood-d)}
+.note{color:var(--muted);border-left:2px solid var(--gold-d);padding-left:10px;margin:12px 0}
+/* fiche */
+.fh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fh .nm{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(24px,7vw,34px);line-height:.98}
+.fh .nick{color:var(--gold);font-style:italic;font-size:15px;margin-top:2px}
+.fh .sub{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.03em;margin-top:6px}
+.fh .fl{font-size:28px}
+.rec{font-family:'JetBrains Mono',monospace;font-size:22px;margin:10px 0 8px}
+.l5{display:flex;gap:6px;margin:8px 0}
+.l5 .p{flex:1;text-align:center;border:1px solid var(--line);border-radius:5px;padding:5px 0;font-family:'Oswald';font-weight:700;font-size:15px}
+.l5 .p i{display:block;font-style:normal;font-size:8.5px;font-family:'JetBrains Mono';letter-spacing:.05em;font-weight:400;margin-top:1px;color:var(--faint)}
+.l5 .p.w{color:var(--win);border-color:var(--win)}.l5 .p.l{color:var(--loss);border-color:var(--blood-d)}.l5 .p.d{color:var(--gold);border-color:var(--gold-d)}
+.mf{display:flex;gap:14px;margin-top:10px}.mf>div{flex:1}
+.mf-l{display:block;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.gauge{display:inline-block;width:100%;height:4px;background:var(--line);border:none;border-radius:0;overflow:hidden;vertical-align:middle}
+.gauge>span{display:block;height:100%;background:var(--text)}
+/* adversaires / camp */
+.opp:active{transform:translateY(1px)}.opp:hover{border-color:var(--gold-d)}
+.tag2.gold-fill{background:linear-gradient(160deg,#F4D580 0%,var(--gold) 55%,var(--gold-d) 100%);color:var(--bg);border-color:var(--gold)}
+.opp-top{display:flex;justify-content:space-between;align-items:baseline}
+.opp-nm{font-family:'Oswald';text-transform:uppercase;font-weight:600;font-size:18px}
+.opp-rec{font-family:'JetBrains Mono';color:var(--muted);font-size:13px}
+.opp-mid{color:var(--muted);font-size:13px;margin:3px 0 8px}
+.opp-wp{display:flex;align-items:center;gap:8px;margin:6px 0}
+.opp-wp-l{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+.opp-wp .gauge{flex:1}
+.opp-wp-v{font-family:'JetBrains Mono';font-size:13px;color:var(--gold);flex:0 0 auto}
+.opp-read{font-style:italic;color:var(--text);font-size:13.5px;margin-top:6px;opacity:.85}
+.dlts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dlt{font-family:'JetBrains Mono';font-size:11.5px;padding:3px 8px;border-radius:4px;border:1px solid var(--line)}
+.dlt.up{color:var(--win);border-color:var(--gold-d)}.dlt.dn{color:var(--loss);border-color:var(--blood-d)}
+/* résultat */
+.stats-card .st-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:5px 0;border-bottom:1px dotted var(--line);font-family:'JetBrains Mono';font-size:15px}
+.st-row .st-l{color:var(--muted);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:0 12px}
+.st-row span:first-child{text-align:right;color:var(--blood)}.st-row span:last-child{text-align:left;color:var(--sage)}
+.skill-unlock{font-size:14.5px}
+.ach{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ach .ico{font-size:19px}.ach.lk{opacity:.32}.ach.prog{opacity:.7}
+/* profil */
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.attr{display:flex;align-items:center;gap:9px;margin:5px 0}
+.attr-l{flex:0 0 120px;font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted)}
+.attr .gauge{flex:1}.attr-v{flex:0 0 26px;text-align:right;font-family:'JetBrains Mono';font-size:13px}
+.story{font-size:13.5px;color:var(--text);margin-top:7px;opacity:.9}.story b{color:var(--gold);font-weight:600}
+/* classement */
+.rk{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono';font-size:13px}
+.rk-p{flex:0 0 24px;text-align:right;color:var(--muted)}.rk-n{flex:1;font-family:'Fraunces';font-size:15px}.rk-r{color:var(--muted)}
+.rk.you{background:var(--blood-d);border-radius:6px;padding-left:8px}.rk.ch .rk-n{color:var(--gold)}
+/* legacy */
+.epis{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.epi{font-family:'Oswald';text-transform:uppercase;font-size:12px;letter-spacing:.03em;color:var(--gold);border:1px solid var(--gold-d);border-radius:20px;padding:5px 12px}
+.lg{display:flex;gap:8px;text-align:center;margin-top:4px}.lg>div{flex:1}
+.lg-v{display:block;font-family:'JetBrains Mono';font-size:18px}.lg-l{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* arène (barres) */
+.arena-hud{display:flex;justify-content:space-between;font-family:'Oswald';text-transform:uppercase;font-size:14px}
+.arena-bars{display:flex;gap:8px;margin-top:5px}.arena-bars.sm{margin-top:3px}
+.arena-bars .ab{flex:1;height:9px;background:var(--panel2);border:1px solid var(--line);border-radius:3px;overflow:hidden;position:relative}
+.arena-bars.sm .ab{height:5px}
+.ab-fill{position:absolute;top:0;bottom:0;left:0;width:100%;transition:width .16s linear}
+.ab-fill.me{background:linear-gradient(90deg,var(--blood-d),var(--blood))}
+.ab-fill.op{left:auto;right:0;background:linear-gradient(270deg,var(--sage),#8fa89b)}
+.ab-fill.st{background:var(--gold);opacity:.6}
+.arena-st{display:flex;justify-content:space-between;margin-top:7px}
+.arena-st .st-lbl{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);flex:1}
+.arena-st .st-lbl:last-child{text-align:right}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.fight-log{display:flex;flex-direction:column;gap:0}
+.log-row{display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted var(--line);font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.log-row.gold{color:var(--gold)}
+.log-r{flex:0 0 28px;color:var(--muted)}
+/* ==== [ANCRE: MGMT_LOT1D_FOND] — Lot 1f-1 : dégradé vertical sur toute la
+   hauteur. Palette brun remplacée par les jetons prune au lot 4 T1 ;
+   périmètre bureau uniquement (#app.mgmt). Lot 4 T3, réserve 3 du lot 2 :
+   le plafond 1400px est levé à 1920px — la direction artistique est un jeu
+   PC en 1920×1080 ; les cinq écrans restent lisibles à 1920. ==== */
+#app.mgmt{max-width:1920px;background:var(--mgmt-background);
+ --bg:var(--mgmt-plum-deep);--panel2:var(--mgmt-panel);--line:var(--mgmt-edge);
+ --text:var(--mgmt-ink);--muted:var(--mgmt-secondary);--faint:var(--mgmt-tertiary);
+ --gold:var(--mgmt-yellow);--gold-d:var(--mgmt-yellow);--blood:var(--mgmt-red);--loss:var(--mgmt-red);
+ color:var(--text);font-family:var(--mgmt-font-body)}
+/* ==== [ANCRE: ARENE_T2_APP] — Lot 3 T2 (reprise, correctifs d'affichage) :
+   l'arène n'est pas un écran de bureau — #app est déplafonné à la largeur
+    que l'écran demande (1920px depuis le lot 4) et ne porte PAS le dégradé brun du
+   management (#app.mgmt). Classe posée à l'entrée de l'écran
+   (areneEcranDemarrer), retirée à la sortie (areneEcranNettoyer). ==== */
+#app.arene{max-width:1920px}
+.mgmt-wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:16px 15px 16px}
+.mgmt-head{flex:0 0 auto}
+.mgmt-cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr) 360px;gap:16px;margin-top:12px}
+/* ==== [ANCRE: MGMT_LOT1D_MATIERE] — Lot 1f-1 : panneaux et relief.
+   Panneaux et bordures repeints avec les jetons du lot 4 T1, sans changer
+   la carrière. Relief : ombre 0 8px 24px rgba(0,0,0,.6). ==== */
+.mgmt-col{min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;background:var(--mgmt-panel);border:1px solid var(--mgmt-edge);padding:14px;min-width:0;overflow-wrap:break-word}
+.mgmt-wrap .disp,.mgmt-wrap .mgmt-fname,.mgmt-wrap .opp-nm{font-family:var(--mgmt-font-display);font-style:italic}
+.mgmt-cycle{color:var(--mgmt-ink);font-size:13px;margin-top:8px}
+.mgmt-nav{display:flex;gap:40px;align-items:center;flex:0 0 auto;margin-bottom:12px}
+.mgmt-nav button{font-family:var(--mgmt-font-display);font-style:normal;font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:var(--mgmt-secondary);background:transparent;padding:4px 0;border:0}
+.mgmt-nav span{font-family:var(--mgmt-font-display);font-style:normal;font-weight:600;font-size:21px;letter-spacing:.08em;text-transform:uppercase;color:var(--mgmt-secondary);padding:4px 0}
+.mgmt-nav button:hover{color:var(--mgmt-ink)}
+/* ==== [ANCRE: MGMT_LOT4_T5_FOCUS] — Lot 4 T5 : le clip octogonal ne
+   masque plus l'anneau de focus sorti du bouton. ==== */
+.mgmt-nav button:focus-visible{outline:3px solid var(--mgmt-yellow);outline-offset:2px}
+.mgmt-wrap .opp:hover{background:var(--mgmt-plum);color:var(--mgmt-ink)}
+.mgmt-aff{padding:6px 10px;margin:0 0 5px;min-height:0}
+.mgmt-fight{padding:6px 10px;margin:0 0 5px;min-height:0}
+.mgmt-aff .opp-nm,.mgmt-fight .opp-nm{font-size:15px;display:block;white-space:normal;overflow:visible;text-overflow:clip}
+.mgmt-aff .opp-mid{display:none;font-size:12px;color:var(--faint);margin:2px 0 0;white-space:normal;overflow:visible;text-overflow:clip}
+/* Accent or franc (lot 1d) : cadre de l'affaire sélectionnée. L'écarlate
+   reste réservé aux défaites et alertes — aucun usage ici. */
+.mgmt-aff.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.mgmt-aff.sel .opp-mid,.mgmt-aff:hover .opp-mid{display:block}
+/* ==== [ANCRE: MGMT_LOT2_STYLE] — Lot 2 la sous-carte, charte inchangée :
+   combat marqué au cadre or (même accent que la sélection), avertissement
+   de Leïla en ligne discrète — pas de compteur, pas d'alerte. ==== */
+.mgmt-aff.marked{border-color:var(--gold)}
+/* Déroulé niveau 2 (addendum 2 §5) : les deux fiches sous le combat marqué. */
+.mgmt-duel{margin-top:8px;display:grid;gap:8px}
+.mgmt-duel .opp{margin:0;cursor:default}
+/* ==== [ANCRE: MGMT_LOT1BIS_HIERARCHIE] — Lot 1c bis : un seul poids fort par
+   zone. Pile : seul le titre du combat d'emblée, sujet atténué au
+   select/survol. Dossier : nom dominant, métadonnées discrètes une ligne,
+   repère de niveau discret (jamais un bouton). ==== */
+.mgmt-fname{font-family:var(--mgmt-font-display);text-transform:uppercase;font-weight:700;font-size:22px;line-height:1.1}
+.mgmt-meta{font-family:var(--mgmt-font-body);font-size:13px;letter-spacing:.04em;color:var(--faint);margin-top:4px}
+.mgmt-lvl{font-family:var(--mgmt-font-body);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.mgmt-say{font-family:var(--mgmt-font-body);font-weight:300;font-style:italic;font-size:18px;line-height:1.5;margin:12px 0;padding-left:12px;border-left:3px solid var(--gold);overflow-wrap:break-word}
+/* Accent or franc (lot 1d) : nom du personnage qui parle. Rôle en atténué.
+   Noms et titres en crème pleine (--text, héritage), métadonnées en --faint. */
+.mgmt-spk{color:var(--gold);font-family:var(--mgmt-font-display);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;line-height:1.1}
+.mgmt-role{font-family:var(--mgmt-font-body);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+/* ==== [ANCRE: MGMT_LOT1E_PAROLES] — Lot 1e-6 : les réponses du joueur sont
+   des paroles, pas des boutons. Casse normale, même police et taille que la
+   réplique du personnage, alignées à gauche. Cadre discret invisible au
+   repos, révélé au survol : c'est le survol qui indique le clic. Espace
+   généreux entre les réponses et autour du bloc. ==== */
+.mgmt-reps{margin:20px 0 8px}
+.mgmt-rep{display:block;width:100%;text-align:left;background:rgba(33,27,30,.4);color:var(--muted);border:1px solid transparent;border-radius:0;padding:12px 12px 12px 22px;cursor:pointer;font-family:var(--mgmt-font-body);font-style:italic;font-weight:300;font-size:18px;line-height:1.5;letter-spacing:0;text-transform:none}
+.mgmt-rep+.mgmt-rep{margin-top:14px}
+.mgmt-rep:hover{color:var(--text);border-color:var(--line);background:rgba(245,239,224,.05)}
+/* ==== [ANCRE: MGMT_LOT1F_VOIX] — Lot 1f-2 : on voit en une seconde qui parle
+   et ce que je réponds. Réplique inchangée (italique + barre or). Tiret
+   cadratin en préfixe de présentation (données intactes) : discret au repos,
+   or au survol. ==== */
+.mgmt-rep::before{content:'\2014\00A0 ';color:var(--faint)}
+.mgmt-rep:hover::before{color:var(--gold)}
+/* ==== [ANCRE: MGMT_LOT1G_DISCRET] — Lot 1g-1 : déclencheur manuel de repli
+   (pile née vide uniquement). Texte et liseré, sans aplat ni ombre. ==== */
+.mgmt-next{display:block;width:100%;text-align:center;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:0;padding:12px;margin:9px 0;cursor:pointer;font-family:var(--mgmt-font-display);font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.mgmt-next:hover{color:var(--text);border-color:var(--faint)}
+/* ==== [ANCRE: MGMT_LOT4_T2_SEMAINE_CSS] — Lot 4 T2 : maquette 02,
+   carte d'abord ; voix et monde sur des longueurs de ligne lisibles. ==== */
+.mgmt-week{padding:40px clamp(16px,3.34vw,64px) 48px;gap:0}
+.mgmt-week-cols{grid-template-columns:minmax(300px,620px) minmax(330px,1fr) minmax(290px,420px);gap:clamp(20px,2.71vw,52px);margin-top:26px}
+.mgmt-week-pane{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overflow-wrap:anywhere;padding:0 4px}
+.mgmt-week h3{font:700 20px var(--mgmt-font-display);color:var(--mgmt-yellow);text-transform:uppercase;letter-spacing:.2em;margin:0 0 12px}
+.mgmt-week-card>p,.mgmt-week-instruction{font-size:15px;line-height:1.5;color:var(--mgmt-secondary);margin:0 0 16px}
+.mgmt-week-fight{padding:18px 24px;background:var(--mgmt-panel);margin:0 0 8px;border:0}
+.mgmt-week-slot,.mgmt-week-meta{font-size:15px;line-height:1.5;color:var(--mgmt-secondary)}
+.mgmt-week-names{font:700 clamp(24px,1.8vw,34px)/1.18 var(--mgmt-font-display);margin:5px 0;overflow-wrap:anywhere}
+.mgmt-week-names span{font:400 14px var(--mgmt-font-body);color:var(--mgmt-secondary)}
+.mgmt-week-free,.mgmt-week-book{display:block;width:100%;font:700 19px var(--mgmt-font-display);text-align:left;cursor:pointer;padding:18px 24px;margin:8px 0;color:var(--mgmt-secondary);background:transparent;border:1px dashed rgba(255,248,238,.4)}
+.mgmt-week-book{background:var(--mgmt-yellow);color:var(--mgmt-plum-deep);border:1px solid var(--mgmt-yellow);margin-top:14px;text-align:center;clip-path:polygon(0 0,94% 0,100% 18%,100% 100%,0 100%)}
+.mgmt-week-free:hover,.mgmt-week-free:focus-visible{border-color:var(--mgmt-yellow)}
+.mgmt-week-book:hover{filter:brightness(1.1)}
+.mgmt-week-talk,.mgmt-week-dossier,.mgmt-week-memo{border-top:1px solid var(--mgmt-edge);margin-top:22px;padding-top:18px}
+.mgmt-week .mgmt-say,.mgmt-week .mgmt-reps,.mgmt-week .mgmt-rep{max-width:65ch}
+.mgmt-week-news,.mgmt-week-fact{padding:10px 0;border-bottom:1px solid var(--mgmt-edge);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.mgmt-week-news button{display:inline;background:none;color:var(--mgmt-yellow);border:0;cursor:pointer;font:700 14px var(--mgmt-font-display);text-decoration:underline}
+.mgmt-week-memory{margin:10px 0;font-size:14px;color:var(--mgmt-ink)}
+.mgmt-week-memory summary{cursor:pointer;color:var(--mgmt-yellow);padding:7px 0}
+.mgmt-week-memory summary:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:2px}
+.mgmt-week-fact{font-size:13px;color:var(--mgmt-secondary)}
+.mgmt-week .mgmt-meta,.mgmt-week .opp-mid{font-size:13px;color:var(--mgmt-secondary)}
+@media(max-width:1279px){.mgmt-week-cols{grid-template-columns:1fr}.mgmt-week-pane{overflow:visible}}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT4_T3_BOOKER] — Lot 4 T3 (docs/LOT-4-LA-PEAU-DU-JEU.md
+   §3 T3) : l'écran de composition prend la forme de la maquette 04
+   (maquettes/04-booker-un-combat.html) — les deux fiches face à face et
+   l'octogone au premier choix posé, la carte et la liste en dessous,
+   séparées par un filet. Jetons --mgmt-* uniquement, aucune couleur en dur.
+   Réserve 2 (lot 2 §4 bis) : une ligne non choisissable (suspendue, déjà en
+   carte) ne s'allume ni au survol ni au curseur clavier comme une ligne
+   choisissable. Réserve 3 : à 1920, la place en plus va à la carte autant
+   qu'à la liste (pistes minmax(0,1fr) et minmax(440px,1fr)). ==== */
+.mgmt-book-versa{flex:0 0 auto;display:grid;gap:20px;align-items:start;padding-top:12px}
+.mgmt-book-duo{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.mgmt-book-solo{grid-template-columns:minmax(0,1fr)}
+.mgmt-book-fighter{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mgmt-book-b{align-items:flex-end;text-align:right}
+.mgmt-book-nm{font-family:var(--mgmt-font-display);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.92;font-size:clamp(48px,3.75vw,72px);color:var(--mgmt-ink);overflow-wrap:break-word}
+.mgmt-book-meta{font-family:var(--mgmt-font-display);font-style:italic;font-weight:600;letter-spacing:.06em;font-size:clamp(16px,1.2vw,22px);color:var(--mgmt-ink)}
+.mgmt-book-a .mgmt-book-meta{color:var(--mgmt-yellow)}
+.mgmt-book-b .mgmt-book-nm{color:var(--mgmt-ink);border-bottom:6px solid var(--mgmt-red)}
+.mgmt-book-vs{position:relative;width:clamp(180px,15.63vw,300px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.mgmt-book-vs svg{position:absolute;inset:0;width:100%;height:100%}
+.mgmt-oct-1{fill:none;stroke:var(--mgmt-edge);stroke-width:2}
+.mgmt-oct-2{fill:none;stroke:var(--mgmt-yellow);stroke-width:1;opacity:.55}
+.mgmt-book-vsglyph{font-family:var(--mgmt-font-display);font-style:italic;font-weight:800;font-size:clamp(56px,5vw,96px);line-height:.8;color:var(--mgmt-yellow)}
+/* La moitié basse : la carte (section) et la liste des adversaires (aside),
+   séparées par le filet de la maquette. Réserve 3 : les deux pistes sont
+   flexibles — la place en plus se partage, la liste garde 440px au plus
+   étroit. */
+.mgmt-book-cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,1fr);gap:56px;border-top:1px solid var(--mgmt-edge);padding-top:20px;margin-top:16px}
+.mgmt-book-pane{min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;min-width:0;overflow-wrap:break-word}
+/* Ligne de la liste (maquette 04) : nue, un filet inférieur — plus de
+   panneau par ligne. Ligne de métadonnées à 13px (charte L2). */
+.mgmt-book-list .opp{min-height:0;background:transparent;border:1px solid transparent;border-bottom:1px solid var(--mgmt-edge);padding:10px 2px;margin:0}
+.mgmt-book-list .mgmt-aff .opp-nm{font-size:22px}
+.mgmt-book-sub{font-size:13px;color:var(--mgmt-secondary);margin-top:2px}
+/* Curseur clavier : l'élément visé se voit — fond atténué et filet or sur
+   une ligne choisissable ; filet pointillé seul sur une ligne non
+   choisissable (réserve 2 : jamais l'accent or ni l'aplum du survol). */
+.mgmt-book-list .opp.mgmt-cur{background:var(--mgmt-plum);border-bottom-color:var(--mgmt-yellow)}
+.mgmt-book-list .opp.mgmt-offcur{border-bottom-style:dashed;border-bottom-color:var(--mgmt-tertiary)}
+/* Réserve 2 : le survol n'allume pas une ligne non choisissable. Posé après
+   le survol général du management (.mgmt-wrap .opp:hover) et plus
+   spécifique : les lignes choisissables gardent leur survol, les autres ne
+   s'allument plus. */
+.mgmt-book-list .opp:not(.mgmt-can):hover{background:transparent;color:inherit}
+@media(max-width:1279px){
+ .mgmt-book-duo{grid-template-columns:1fr}
+ .mgmt-book-b{align-items:flex-start;text-align:left}
+ .mgmt-book-cols{grid-template-columns:1fr;gap:24px}
+ .mgmt-book-pane{max-height:none;overflow:visible}
+}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT4_T5_FICHE_CSS] — Lot 4 T5, maquette 03 :
+   faits, trajectoires et combats, trois colonnes à 1280–1920. ==== */
+.mgmt-fiche{gap:0}
+#app.mgmt:has(.mgmt-fiche){max-width:1920px}
+.mgmt-fiche{padding-left:clamp(15px,3vw,64px);padding-right:clamp(15px,3vw,64px)}
+.mgmt-fiche-retour{align-self:flex-start;background:none;border:0;color:var(--mgmt-secondary);font:600 18px var(--mgmt-font-display);cursor:pointer;padding:8px 4px}
+.mgmt-fiche-hero{display:flex;justify-content:space-between;align-items:end;gap:30px;border-bottom:1px solid var(--mgmt-edge);padding:8px 0 22px}
+.mgmt-fiche-hero>div:first-child{min-width:0}
+.mgmt-fiche-hero h2.disp{font-size:clamp(42px,5.6vw,86px);line-height:1.08;overflow-wrap:anywhere;margin:0}
+.mgmt-fiche-hero p{font-size:16px;line-height:1.5;color:var(--mgmt-secondary);margin:12px 0 0}
+.mgmt-fiche-attrs{display:flex;gap:24px;flex:0 0 auto;text-align:right}
+.mgmt-fiche-attrs div{display:flex;flex-direction:column}
+.mgmt-fiche-attrs strong{font:italic 700 30px var(--mgmt-font-display);color:var(--mgmt-ink)}
+.mgmt-fiche-attrs div:first-child strong{color:var(--mgmt-yellow)}
+.mgmt-fiche-attrs span{font:13px var(--mgmt-font-body);color:var(--mgmt-secondary)}
+.mgmt-fiche-cols{grid-template-columns:minmax(250px,1fr) minmax(360px,1.5fr) minmax(250px,.8fr);gap:clamp(18px,3vw,44px);margin-top:22px}
+.mgmt-fiche-cols>section,.mgmt-fiche-cols>aside{min-width:0;overflow:auto;padding:0 4px}
+.mgmt-fiche h3{font:700 19px var(--mgmt-font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--mgmt-yellow);margin:0 0 14px}
+.mgmt-fiche-map{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--mgmt-secondary);font-size:14px;line-height:1.5}
+.mgmt-fiche-map svg{width:clamp(200px,16vw,290px);height:auto;flex:0 0 auto;max-width:100%}
+.mgmt-fiche-empty,.mgmt-fiche-detail{font-size:14px;color:var(--mgmt-secondary)}
+.mgmt-fiche .mgmt-meta{font-size:14px;color:var(--mgmt-secondary)}
+.mgmt-fiche-fight{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 2px;border-bottom:1px solid var(--mgmt-edge)}
+.mgmt-fiche-fight strong{font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.mgmt-fiche-fight.selected{border-left:2px solid var(--mgmt-yellow);padding-left:10px}
+.mgmt-fiche-fight .mgmt-next{width:auto;white-space:nowrap;margin:0;padding:8px;font-size:14px}
+.mgmt-fiche-org{font-size:15px;padding:12px 0;border-bottom:1px solid var(--mgmt-edge);overflow-wrap:anywhere}
+.mgmt-fiche-org strong{font-weight:500}
+@media(max-width:1279px){.mgmt-fiche-cols{grid-template-columns:1fr}.mgmt-fiche-hero{flex-wrap:wrap}}
+/* ==== [ANCRE: MGMT_LOT4_T7_ORGANISATION] — Lot 4 T7 (docs/LOT-4-LA-PEAU-DU-JEU.md
+   §3 T7) : le seul style de l'écran de l'organisation (maquette 08,
+   partielle). Jetons --mgmt-* uniquement, aucune couleur en dur ; la
+   catégorie trop mince porte le rouge (direction artistique : le rouge est
+   réservé au danger) ; les informations de décision sont à 13px et 4,5:1
+   minimum (charte L2). Réserves du lot 4 : aucun onglet Contrats/Diffuseur,
+   ni patron, ni objectifs — ce qui n'existe pas n'apparaît pas. ==== */
+.mgmt-org-eff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:12px}
+.mgmt-org-cat{background:color-mix(in srgb,var(--mgmt-edge) 14%,transparent);padding:14px 16px;min-width:0}
+.mgmt-org-cat.thin{background:color-mix(in srgb,var(--mgmt-red) 22%,transparent)}
+.mgmt-org-nm{font-family:var(--mgmt-font-display);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:17px;color:var(--mgmt-ink)}
+.mgmt-org-cat.thin .mgmt-org-nm{color:var(--mgmt-red)}
+.mgmt-org-sub{font-size:13px;line-height:1.4;color:var(--mgmt-secondary);margin-top:3px}
+.mgmt-org-cat.thin .mgmt-org-sub{color:var(--mgmt-ink)}
+.mgmt-org-sum{font-size:13px;color:var(--mgmt-secondary);margin:6px 0 0}
+/* Deux groupes de tuiles (divisions H et F d'engine.js), hommes puis
+   femmes — aucun nom de catégorie inventé. */
+.mgmt-org-group{margin-top:10px}
+.mgmt-org-hd{font-family:var(--mgmt-font-display);font-style:italic;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:15px;color:var(--mgmt-tertiary)}
+.mgmt-org-group .mgmt-org-eff{margin-top:6px}
+.mgmt-org-money{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:baseline;margin-top:10px}
+.mgmt-org-pill{font-family:var(--mgmt-font-display);font-style:italic;font-weight:600;letter-spacing:.06em;font-size:14px;text-transform:uppercase;color:var(--mgmt-secondary)}
+.mgmt-org-val{font-family:var(--mgmt-font-display);font-style:italic;font-weight:700;font-size:clamp(24px,2vw,34px);line-height:1;color:var(--mgmt-ink)}
+.mgmt-org-line{font-family:var(--mgmt-font-display);font-style:italic;font-weight:600;font-size:clamp(20px,1.6vw,26px);line-height:1.2;color:var(--mgmt-ink)}
+@media(max-width:1279px){.mgmt-org-eff{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1279px){.mgmt-wrap{height:auto;overflow:visible}.mgmt-cols{grid-template-columns:1fr}.mgmt-col{max-height:none;overflow:visible}}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT4_T6_CLASSEMENTS_CSS] — Lot 4 T6 : le seul style de
+   l'écran des classements (maquette 07). Valeurs portées de la maquette :
+   grille de ligne 54px / 1fr / 150px / 190px / 110px avec écart de 18px,
+   rangs à 13px de haut, titres condensés 20-28px lettres espacées, aside
+   460px ; jetons --mgmt-* uniquement, aucune couleur en dur (tendance à
+   l'or pour la montée et l'entrée, au rouge pour le recul et la sortie —
+   le rouge est réservé au danger et à l'adversaire). Les informations de
+   décision portent 13px minimum et 4,5:1 de contraste (charte L2).
+   Les blocs « Champion » et « Ce que la presse réclame » (lot 5)
+   n'existent pas et la place se referme. ==== */
+.mgmt-cl{padding:40px clamp(16px,3.34vw,64px) 48px;gap:0}
+.mgmt-cl .mgmt-head{min-height:79px;border-bottom:1px solid var(--mgmt-edge);margin:0;padding-bottom:18px;align-items:center}
+.mgmt-cl .mgmt-head .disp{font-size:28px;letter-spacing:.12em;font-style:normal}
+.mgmt-cl-scopebtns{display:flex;gap:10px}
+.mgmt-cl-tabs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;flex:0 0 auto}
+.mgmt-cl-tab{font:600 18px var(--mgmt-font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--mgmt-secondary);background:transparent;border:0;padding:8px 14px;cursor:pointer;border-radius:0}
+.mgmt-cl-tab:hover{color:var(--mgmt-ink)}
+.mgmt-cl-tab.cur{color:#1F1A1D;background:var(--mgmt-yellow)}
+.mgmt-cl-tab:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:2px}
+.mgmt-cl-cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,460px);gap:clamp(20px,2.92vw,56px);margin-top:24px}
+.mgmt-cl-pane{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden}
+.mgmt-cl-flag{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 10px}
+.mgmt-cl-stitle{font:700 18px var(--mgmt-font-display);letter-spacing:.16em;text-transform:uppercase;color:var(--mgmt-yellow)}
+.mgmt-cl-scope{font:18px var(--mgmt-font-body);color:var(--mgmt-secondary);letter-spacing:.08em;text-align:right}
+.mgmt-cl-headrow,.mgmt-cl-row{display:grid;grid-template-columns:54px minmax(0,1fr) 150px minmax(150px,190px) 110px;gap:18px;align-items:center}
+.mgmt-cl-list{display:flex;flex-direction:column}
+/* Les lignes ne rétrécissent jamais pour tenir dans le volet : la liste
+   défile, une ligne garde la hauteur de son contenu (à 1080, quinze
+   lignes à organisation longue dépassent l'écran — flex-shrink les
+   écrasait, le texte de la colonne organisation débordait sur la ligne
+   suivante). L'organisation longue retourne à la ligne dans SA ligne,
+   jamais sur la suivante. */
+.mgmt-cl-list>*{flex:0 0 auto}
+.mgmt-cl-headrow{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mgmt-secondary);padding:6px 0}
+.mgmt-cl-row{align-items:center;padding:13px 8px;font-size:20px;min-height:0;cursor:pointer;border:1px solid transparent;border-bottom:1px solid var(--mgmt-edge)}
+.mgmt-cl-row:nth-child(even){background:var(--mgmt-panel)}
+.mgmt-cl-row:hover{background:var(--mgmt-plum);color:var(--mgmt-ink)}
+.mgmt-cl-row:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:-2px}
+.mgmt-cl-rank{font:700 20px var(--mgmt-font-display)}
+.mgmt-cl-nm{overflow-wrap:anywhere}
+.mgmt-cl-rec{color:var(--mgmt-secondary)}
+.mgmt-cl-org{color:var(--mgmt-secondary);overflow-wrap:anywhere}
+.mgmt-cl-org.split{color:var(--mgmt-yellow)}
+.mgmt-cl-trend{color:var(--mgmt-secondary);justify-self:start}
+.mgmt-cl-trend.up{color:var(--mgmt-yellow)}
+.mgmt-cl-trend.down{color:var(--mgmt-red)}
+.mgmt-cl-plus{margin-top:6px}
+.mgmt-cl-plus summary{cursor:pointer;color:var(--mgmt-yellow);padding:10px 0;font:600 16px var(--mgmt-font-display);letter-spacing:.08em}
+.mgmt-cl-plus summary:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:2px}
+.mgmt-cl-plus .mgmt-cl-row{font-size:16px}
+.mgmt-cl-hd{font:700 20px var(--mgmt-font-display);letter-spacing:.2em;text-transform:uppercase;color:var(--mgmt-yellow);margin:0 0 12px}
+.mgmt-cl-hd.mt{margin-top:26px;border-top:1px solid var(--mgmt-edge);padding-top:18px}
+.mgmt-cl-move{font-size:18px;font-weight:300;line-height:1.6;padding:2px 0;overflow-wrap:anywhere}
+.mgmt-cl-orgline{font-size:18px;font-weight:300;line-height:1.6}
+/* ==== [ANCRE: MGMT_LOT5_T1_TITRE_UI] — Lot 5 T1 : geste de la maquette
+   04b validé le 02/10/2026, bloc Champion de la maquette 07. L2/L4 :
+   encre et secondaire lisibles, noms enroulés, aucune ellipse. ==== */
+.mgmt-title-choice{display:flex;align-items:center;gap:10px;margin-top:10px;font:16px var(--mgmt-font-body);color:var(--mgmt-ink);cursor:pointer}
+.mgmt-title-choice input{width:20px;height:20px;margin:0;accent-color:var(--mgmt-yellow);cursor:pointer}
+.mgmt-title-choice input:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:3px}
+.mgmt-cl-champions{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.mgmt-cl-champion{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;width:100%;padding:16px 24px;background:linear-gradient(rgba(255,200,61,.14),rgba(255,200,61,.14)),var(--mgmt-plum);border:0;border-left:4px solid var(--mgmt-yellow);color:var(--mgmt-ink);text-align:left}
+button.mgmt-cl-champion{cursor:pointer}
+button.mgmt-cl-champion:hover{background:linear-gradient(rgba(255,200,61,.2),rgba(255,200,61,.2)),var(--mgmt-plum)}
+button.mgmt-cl-champion:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:-2px}
+.mgmt-cl-champion-label{font:700 18px var(--mgmt-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--mgmt-yellow);overflow-wrap:anywhere}
+.mgmt-cl-champion-name{font:italic 800 34px/1.1 var(--mgmt-font-display);overflow-wrap:anywhere}
+.mgmt-cl-champion-meta{font:300 18px var(--mgmt-font-body);color:var(--mgmt-secondary)}
+/* ==== [FIN ANCRE] ==== */
+@media(max-width:1279px){
+  .mgmt-cl-cols{grid-template-columns:1fr;gap:24px}
+  .mgmt-cl-pane{overflow:visible}
+  .mgmt-cl-headrow,.mgmt-cl-row{grid-template-columns:40px minmax(0,1fr) 90px 110px 70px;gap:10px}
+}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT4_T7_NAV_COURANT] — reprise lot 4 T7 : l'entrée
+   courante de la navigation se distingue visiblement des autres — or plein
+   pour l'écran courant (aria-current), fond atténué pour les autres,
+   toujours à jetons --mgmt-*. Encré (--mgmt-ink) sur fond atténué pour
+   les autres, texte sombre sur or pour la courante : au-dessus de 4,5:1
+   des deux côtés (charte L2). ==== */
+.mgmt-nav button:not(.cur){background:transparent;color:var(--mgmt-secondary)}
+.mgmt-nav button.cur{background:transparent;color:var(--mgmt-yellow);border-bottom:2px solid var(--mgmt-yellow)}
+/* ==== [ANCRE: MGMT_LOT4_FIDELITE_SEMAINE] — Maquette 02 : barre dans
+   l'en-tête, pas une rangée de tuiles ; carrière inchangée. ==== */
+.mgmt-wrap{position:relative}
+.mgmt-week .mgmt-nav{position:absolute;top:40px;right:64px;z-index:2;margin:0}
+.mgmt-week .mgmt-head{min-height:79px;border-bottom:1px solid var(--mgmt-edge);margin:0;padding-bottom:18px;align-items:center}
+.mgmt-week .mgmt-head .disp{font-size:28px;letter-spacing:.12em;font-style:normal}
+.mgmt-week .mgmt-head .eyebrow{font:300 13px var(--mgmt-font-body);letter-spacing:.08em}
+.mgmt-week .mgmt-head .btn{position:absolute;top:112px;right:64px;margin:0;width:auto;color:var(--mgmt-secondary);background:transparent;border:1px solid var(--mgmt-edge);font-family:var(--mgmt-font-display)}
+.mgmt-week .mgmt-cycle{font-family:var(--mgmt-font-body);font-size:15px;color:var(--mgmt-secondary)}
+.mgmt-week-event{font:600 21px var(--mgmt-font-display);color:var(--mgmt-secondary);text-transform:uppercase}
+.mgmt-wrap .mono,.mgmt-wrap .eyebrow,.mgmt-wrap .btn,.mgmt-wrap .disp{font-family:var(--mgmt-font-display)}
+.mgmt-wrap .mgmt-cycle{font-family:var(--mgmt-font-body)}
+.mgmt-org-cat.thin .mgmt-org-nm{color:var(--mgmt-ink);border-left:3px solid var(--mgmt-red);padding-left:8px}
+@media(max-width:1279px){.mgmt-week .mgmt-nav{position:static;flex-wrap:wrap}.mgmt-week .mgmt-head{flex-wrap:wrap}.mgmt-week .mgmt-head .btn{position:static}}
+/* ==== [ANCRE: MGMT_LOT4_F2_DISPOSITION] — Maquette 02 : 40/64/48,
+   navigation centrée et quatre lectures hiérarchisées. ==== */
+.mgmt-wrap:not(.mgmt-week){padding:40px 64px 48px}
+.mgmt-wrap .mgmt-nav,.mgmt-week .mgmt-nav{position:absolute;top:40px;left:50%;right:auto;transform:translateX(-50%);z-index:2;margin:0;white-space:nowrap}
+.mgmt-wrap .mgmt-head{min-height:79px;border-bottom:1px solid var(--mgmt-edge);margin:0;padding-bottom:18px;align-items:center}
+.mgmt-wrap .mgmt-head .disp{font-size:28px;letter-spacing:.12em;font-style:normal}
+.mgmt-wrap:not(.mgmt-week)>.mgmt-cycle{position:absolute;top:49px;right:64px;margin:0;font-size:18px;color:var(--mgmt-secondary)}
+.mgmt-wrap:not(.mgmt-week) .mgmt-head .btn{position:absolute;top:116px;right:64px;margin:0;width:auto}
+.mgmt-week-cols{grid-template-columns:minmax(0,620px) minmax(0,1fr) minmax(0,420px);gap:52px;margin-top:26px}
+.mgmt-week-pane{padding:0;overflow-y:auto}
+.mgmt-week-left{display:flex;flex-direction:column}
+.mgmt-week-card{flex:0 0 auto}
+.mgmt-week-card>p,.mgmt-week-instruction{font-size:17px}
+.mgmt-week-slot,.mgmt-week-meta{font-size:16px}
+.mgmt-week-fight{padding:18px 24px;margin-bottom:8px}
+.mgmt-week-names{font-size:clamp(26px,1.8vw,34px)}
+.mgmt-week-names span{font-size:19px}
+.mgmt-week-talk{margin-top:auto}
+.mgmt-week-affairs,.mgmt-week-dossier{margin-top:16px}
+.mgmt-week .mgmt-aff{padding:10px 14px}
+.mgmt-week .mgmt-aff .opp-nm{font-size:19px}
+.mgmt-week-news{display:flex;flex-direction:column;gap:6px;padding:16px 0;font-size:19px;font-weight:300}
+.mgmt-week-source{font-size:15px;color:var(--mgmt-secondary)}
+.mgmt-week-news p{margin:0;line-height:1.5}
+.mgmt-week-news button,.mgmt-week-link{align-self:flex-start;background:none;border:0;padding:0;color:var(--mgmt-yellow);font:700 17px var(--mgmt-font-display);text-transform:uppercase;letter-spacing:.06em;cursor:pointer;text-decoration:none}
+.mgmt-week-rank{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--mgmt-edge);font-size:18px}
+.mgmt-week-rank span:first-child{min-width:0;overflow-wrap:anywhere}
+.mgmt-week-rank span:last-child{flex:0 1 45%;min-width:0;text-align:right;overflow-wrap:anywhere;color:var(--mgmt-secondary)}
+.mgmt-week-rank.split span:last-child{color:var(--mgmt-yellow);font-weight:700}
+.mgmt-week-ranking,.mgmt-week-organisation{display:flex;flex-direction:column;gap:10px}
+.mgmt-week-organisation{margin-top:26px}
+.mgmt-week-organisation p{font-size:18px;line-height:1.6;margin:0}
+.mgmt-week-memo,.mgmt-week-fact{font-size:17px}
+/* Maquette 04 : la carte occupe le reste, la liste mesure 440px. L'action
+   BOOKER confirme l'adversaire visé sans modifier la règle de booking. */
+.mgmt-book-cols{grid-template-columns:minmax(0,1fr) minmax(340px,440px);gap:56px}
+.mgmt-book-card{display:flex;flex-direction:column}
+.mgmt-book-confirm{align-self:flex-start;margin-top:auto;padding:16px 46px;background:var(--mgmt-yellow);color:var(--mgmt-plum-deep);font:italic 800 26px var(--mgmt-font-display);text-transform:uppercase;letter-spacing:.1em;clip-path:polygon(0 0,94% 0,100% 18%,100% 100%,0 100%)}
+.mgmt-book-meta{font-size:clamp(17px,1.15vw,22px)}
+.mgmt-book-sub{font-size:16px}
+.mgmt-book-list .opp-rec,.mgmt-book-list .eyebrow{font-size:16px}
+.mgmt-book-cols>.mgmt-book-pane>.eyebrow{font-size:20px;letter-spacing:.2em;color:var(--mgmt-yellow)}
+/* ==== [ANCRE: MGMT_LOT4_F2_REPRISE_RETOUR] — Reprise F2 : retour dans
+   le flux sous l'en-tête, jamais sur les noms du face-à-face, même longs. ==== */
+.mgmt-book-actions{flex:0 0 52px;display:flex;justify-content:flex-end;align-items:center}
+.mgmt-book-actions .mgmt-book-return{width:auto;margin:0;padding:10px 16px;position:static;color:var(--mgmt-secondary);background:transparent;border:1px solid var(--mgmt-edge)}
+/* ==== [FIN ANCRE] ==== */
+/* Maquette 03 : en-tête commun puis nom de 116px, colonne gauche 520px,
+   trajectoire à droite seulement si le monde fournit une trace. */
+.mgmt-fiche{padding:40px 64px 48px}
+.mgmt-fiche-retour{padding:6px 0;font-size:19px;align-self:flex-start}
+/* Lot 5 T1, parcours Champion -> fiche : le nom condensé de 116px peint
+   au-dessus de sa boîte (line-height .88). L4/S5 : réserver cet espace
+   évite qu'il masque Retour et intercepte son clic réel. */
+.mgmt-fiche-hero{padding:40px 0 20px;align-items:end}
+.mgmt-fiche-hero h2.disp{font-size:clamp(58px,6.04vw,116px);font-weight:800;line-height:.88}
+.mgmt-fiche-hero p{font-size:20px;font-weight:300;line-height:1.4}
+.mgmt-fiche-hero .mgmt-fiche-surnom{display:inline-block;font-size:.38em;line-height:1.15;color:var(--mgmt-secondary);vertical-align:baseline}
+.mgmt-fiche-attrs{gap:46px}
+.mgmt-fiche-attrs strong{font-size:38px}
+.mgmt-fiche-attrs span{font-size:14px}
+.mgmt-fiche-cols{grid-template-columns:minmax(0,520px) minmax(0,1fr) minmax(0,400px);gap:48px;margin-top:24px}
+.mgmt-fiche-no-trace{grid-template-columns:minmax(0,520px) minmax(0,1fr)}
+.mgmt-fiche-cols>section,.mgmt-fiche-cols>aside{padding:0}
+.mgmt-fiche-map{gap:26px;font-size:17px}
+.mgmt-fiche-map svg{width:200px}
+.mgmt-fiche-empty,.mgmt-fiche-detail,.mgmt-fiche .mgmt-meta{font-size:16px}
+.mgmt-fiche-fight strong{font-size:20px}
+.mgmt-fiche-fight .mgmt-next{font-size:17px}
+.mgmt-fiche-org{font-size:17px}
+/* Maquette 08 : grille effectif large / finances 460px ; les blocs sans
+   système (décisions, patron, objectifs) ne réservent aucune place. */
+.mgmt-org-retour{align-self:flex-start;margin-top:8px;padding:6px 0;background:transparent;color:var(--mgmt-secondary);font:600 19px var(--mgmt-font-display);text-transform:uppercase}
+.mgmt-org-cols{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;margin-top:24px}
+.mgmt-org-main,.mgmt-org-aside{min-width:0;overflow-y:auto}
+.mgmt-org h3{font:700 20px var(--mgmt-font-display);letter-spacing:.2em;text-transform:uppercase;color:var(--mgmt-yellow);margin:0 0 18px}
+.mgmt-org-eff{gap:16px;margin-top:16px}
+.mgmt-org-cat{padding:16px 18px}
+.mgmt-org-nm{font-size:22px}
+.mgmt-org-sub{font-size:22px;font-weight:300;line-height:1.2}
+.mgmt-org-sum{font-size:22px}
+.mgmt-org-group{margin-top:24px}
+.mgmt-org-hd{font-size:18px}
+.mgmt-org-money{grid-template-columns:1fr;gap:10px;padding:18px 0;border-bottom:1px solid var(--mgmt-edge)}
+.mgmt-org-pill{font-size:18px}
+.mgmt-org-val{font-size:38px}
+.mgmt-org-line{font-size:26px;line-height:1.35}
+@media(max-width:1500px){.mgmt-org-eff{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px) and (max-width:1599px){
+  .mgmt-week-cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr);gap:24px}
+  .mgmt-fiche-cols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px}
+  .mgmt-fiche-cols>.mgmt-fiche-side{grid-column:1 / -1}
+}
+@media(max-width:1279px){.mgmt-fiche{padding:40px 32px 48px}.mgmt-fiche-cols,.mgmt-fiche-no-trace{grid-template-columns:1fr}.mgmt-fiche-hero{flex-wrap:wrap}.mgmt-fiche-attrs{text-align:left}}
+/* ==== [ANCRE: MGMT_LOT5_H8_CSS_VESTIAIRE] — maquettes/11-vestiaire.html : padding 40px 64px 48px, liste + aside de 460px, gap 56px, lignes de 20px, puces de 17px. ==== */
+.mgmt-vestiaire{padding:40px 64px 48px}
+.mgmt-vest-filtres{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.mgmt-vest-chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-family:'Saira Condensed','Arial Narrow',sans-serif}
+.mgmt-vest-chips>span{font-size:15px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.mgmt-vest-chips select{font-size:17px;padding:6px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.mgmt-vest-chip{font-family:inherit;font-size:17px;font-weight:600;letter-spacing:.08em;padding:7px 14px;color:var(--muted);border:1px solid var(--line);background:none;text-transform:uppercase;cursor:pointer}
+.mgmt-vest-chip.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+.mgmt-vest-cols{grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;margin-top:22px}
+.mgmt-vest-liste,.mgmt-vest-aside{min-width:0}
+.mgmt-vest-row{display:grid;grid-template-columns:34px minmax(0,1fr) 150px 160px 110px 90px;gap:18px;align-items:center;padding:11px 24px;font-size:20px;width:100%;box-sizing:border-box;background:none;border:0;color:var(--text);text-align:left;cursor:pointer}
+.mgmt-vest-row.alt{background:rgba(255,248,238,.05)}
+.mgmt-vest-row.head{font-size:14px;letter-spacing:.14em;color:var(--muted);padding:6px 24px;text-transform:uppercase;cursor:default}
+.mgmt-vest-row.off{color:var(--muted)}
+.mgmt-vest-row:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.mgmt-vest-name b{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.mgmt-vest-name em{font-size:17px;font-weight:300;color:var(--muted)}
+.mgmt-vest-role{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:17px;font-weight:600;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.mgmt-vest-div,.mgmt-vest-lien{font-family:'Saira Condensed','Arial Narrow',sans-serif;color:var(--muted);text-transform:uppercase}
+.mgmt-vest-lien.on{color:var(--gold)}
+.mgmt-vest-sign i{display:block;width:14px;height:14px;background:var(--gold)}
+.mgmt-vest-pages{display:flex;gap:18px;align-items:center;padding:14px 24px;font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:17px;letter-spacing:.1em;color:var(--muted)}
+.mgmt-vest-pages button{font-family:inherit;font-size:17px;padding:6px 14px;color:var(--text);background:none;border:1px solid var(--line);cursor:pointer}
+.mgmt-vest-pages button:disabled{opacity:.4;cursor:default}
+.mgmt-vest-aside{display:flex;flex-direction:column;gap:26px}
+.mgmt-vest-bloc h3{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:20px;font-weight:700;letter-spacing:.2em;color:var(--gold);margin:0 0 8px;text-transform:uppercase}
+.mgmt-vest-bloc p{font-size:18px;font-weight:300;line-height:1.6;margin:0}
+.mgmt-vest-mini{display:block;font-size:18px;font-weight:300;line-height:1.7;color:var(--text);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.mgmt-vest-vide{padding:24px;color:var(--muted)}
+/* ==== [ANCRE: MGMT_LOT5_T6_CSS_RETRAIT] — la carte incomplète : citations des personnages et sorties portées par l'interface. ==== */
+.mgmt-retrait{margin:14px 0;padding:14px 18px;border-left:4px solid var(--gold);background:rgba(255,248,238,.05)}
+.mgmt-retrait h3{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:20px;letter-spacing:.2em;color:var(--gold);margin:0 0 8px;text-transform:uppercase}
+.mgmt-retrait-parole,.mgmt-ld-parole,.mgmt-proposition-ligne{font-size:18px;font-weight:300;line-height:1.5;margin:6px 0}
+.mgmt-retrait-parole span,.mgmt-ld-parole span,.mgmt-proposition-ligne span{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-right:8px}
+.mgmt-proposition{margin:8px 0 14px}
+.mgmt-retrait-sortie{display:block;width:100%;box-sizing:border-box;margin:8px 0 0;padding:10px 14px;font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:18px;font-weight:600;letter-spacing:.04em;text-align:left;color:var(--text);background:none;border:1px solid var(--line);cursor:pointer}
+.mgmt-retrait-sortie:hover:not(:disabled){border-color:var(--gold)}
+.mgmt-retrait-sortie:disabled{opacity:.45;cursor:default}
+.mgmt-retrait-sortie:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mgmt-ld-presse{margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mgmt-ld-patron{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT5_T5_CSS_RECRUTEMENT] — maquettes/12-recrutement.html : colonnes 70px / 1fr / 70px / 110px / 260px / 140px, lignes de 20px, aside de 460px. ==== */
+.mgmt-recrutement{padding:40px 64px 48px}
+.mgmt-recru-row{display:grid;grid-template-columns:70px minmax(0,1fr) 70px 110px minmax(0,260px) 140px;gap:18px;align-items:center;padding:11px 24px;font-size:20px;box-sizing:border-box}
+.mgmt-recru-row.alt{background:rgba(255,248,238,.05)}
+.mgmt-recru-row.cur{outline:2px solid var(--gold);outline-offset:-2px}
+.mgmt-recru-row.head{font-size:14px;letter-spacing:.14em;color:var(--muted);padding:6px 24px;text-transform:uppercase}
+.mgmt-recru-rang,.mgmt-recru-age,.mgmt-recru-bilan{font-family:'Saira Condensed','Arial Narrow',sans-serif}
+.mgmt-recru-nom{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.mgmt-recru-orgs{font-size:17px;font-weight:300;color:var(--muted)}
+.mgmt-recru-go{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:17px;font-weight:700;letter-spacing:.08em;padding:8px 14px;color:var(--bg);background:var(--gold);border:0;cursor:pointer;text-transform:uppercase}
+.mgmt-recru-go:focus-visible,.mgmt-recru-nom:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.mgmt-recru-msg{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:20px;letter-spacing:.06em;color:var(--gold);margin:10px 0 0}
+@media(max-width:1599px){.mgmt-recrutement{padding:40px 40px 48px}.mgmt-recru-row{grid-template-columns:60px minmax(0,1fr) 50px 80px minmax(0,170px) 120px;gap:10px;padding:10px 14px;font-size:18px}}
+@media(max-width:1279px){.mgmt-recrutement{padding:40px 32px 48px}.mgmt-recru-row{grid-template-columns:50px minmax(0,1fr) 44px 70px 100px;font-size:17px}.mgmt-recru-orgs{display:none}}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT5_H9_CSS_MOUVEMENT] — le fil, les cartes, l'entrée de la semaine.
+   Toute animation vit sous prefers-reduced-motion:no-preference ; sinon, rien ne bouge. ==== */
+.mgmt-fil{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(33,27,30,.86);cursor:pointer}
+.mgmt-fil-liste{max-width:900px;padding:0 32px}
+.mgmt-fil-ligne{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:30px;font-weight:600;letter-spacing:.04em;margin:0 0 14px;color:var(--text)}
+.mgmt-fil-passe{font-size:16px;letter-spacing:.14em;color:var(--muted);margin:26px 0 0;text-transform:uppercase}
+.mgmt-popup{position:fixed;right:32px;bottom:32px;z-index:50;width:min(420px,calc(100vw - 48px));box-sizing:border-box;padding:20px 24px;background:var(--panel);border-left:4px solid var(--gold);color:var(--text)}
+.mgmt-popup h4{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:26px;font-weight:800;margin:6px 0;text-transform:uppercase;padding-right:28px}
+.mgmt-popup h4 em{font-size:17px;font-weight:300;font-style:italic;color:var(--muted);text-transform:none}
+.mgmt-popup-lien{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:15px;font-weight:700;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.mgmt-popup p{font-size:18px;font-weight:300;line-height:1.5;margin:4px 0}
+.mgmt-popup-moment span{color:var(--muted)}
+.mgmt-popup-ferme{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+.mgmt-popup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mgmt-popup-actions button{font-family:'Saira Condensed','Arial Narrow',sans-serif;font-size:17px;font-weight:600;letter-spacing:.06em;padding:8px 14px;color:var(--bg);background:var(--gold);border:0;cursor:pointer}
+.mgmt-popup-actions button:focus-visible,.mgmt-popup-ferme:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+.mgmt-fil-ligne{opacity:0;animation:mgmtFilEntre .4s ease-out forwards;animation-delay:calc(var(--i)*.32s)}
+.mgmt-popup{animation:mgmtPopupGlisse .38s cubic-bezier(.2,.9,.25,1)}
+.mgmt-week-news{animation:mgmtSemaineEntre .36s ease-out both}
+.mgmt-week-news:nth-child(2){animation-delay:.05s}.mgmt-week-news:nth-child(3){animation-delay:.1s}.mgmt-week-news:nth-child(4){animation-delay:.15s}.mgmt-week-news:nth-child(5){animation-delay:.2s}
+}
+@keyframes mgmtFilEntre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mgmtPopupGlisse{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes mgmtSemaineEntre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ==== [FIN ANCRE] ==== */
+@media(max-width:1599px){.mgmt-vestiaire{padding:40px 40px 48px}.mgmt-vest-cols{grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:32px}.mgmt-vest-row{grid-template-columns:22px minmax(0,1fr) 110px 110px 76px 112px;gap:10px;padding:10px 14px;font-size:18px}.mgmt-vest-name em{font-size:15px}}
+@media(max-width:1279px){.mgmt-vestiaire{padding:40px 32px 48px}.mgmt-vest-cols{grid-template-columns:1fr}.mgmt-vest-row{grid-template-columns:24px minmax(0,1fr) 110px 120px 80px 80px;gap:12px;padding:10px 12px;font-size:18px}}
+/* ==== [FIN ANCRE] ==== */
+@media(max-width:1279px){.mgmt-org-cols{grid-template-columns:1fr}.mgmt-org-main,.mgmt-org-aside{overflow:visible}}
+@media(max-width:1279px){.mgmt-wrap:not(.mgmt-week){padding:40px 32px 48px}.mgmt-wrap .mgmt-nav,.mgmt-week .mgmt-nav{position:static;transform:none;flex-wrap:wrap}.mgmt-wrap .mgmt-head{flex-wrap:wrap}.mgmt-wrap:not(.mgmt-week)>.mgmt-cycle{position:static}.mgmt-week-cols{grid-template-columns:1fr;gap:24px}.mgmt-week-pane{overflow:visible}}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: MGMT_LOT4_T4_LENDEMAIN] — Lot 4 T4 : le seul style de l'écran
+   du lendemain (maquette 06). Valeurs portées de la maquette : 40/64/48,
+   grille 560px / 1fr / 420px avec écart de 52px — la place de l'aside « Les
+   suites qu'on réclame » (lot 5) se referme, la grille devient 560px / 1fr ;
+   titres condensés 20-26px, en-tête condensé italique 800 à 62px, détails
+   17-19px légers ; jetons --mgmt-* uniquement, aucune couleur en dur.
+   Les blocs « On en parle » (presse, lot 5), « Les suites qu'on réclame »
+   (la presse et l'attente, lot 5) n'existent pas : la place se referme
+   (lot 4 §4 bis), aucun texte de maquette ne s'affiche (§1). l'or pour
+   l'entrée au top 15 (le même sens de la tendance que les classements, T6),
+   le crème pour le reste — le rouge reste réservé au danger. ==== */
+.mgmt-ld{padding:40px 64px 48px;gap:0}
+.mgmt-ld .mgmt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;border-bottom:1px solid var(--mgmt-edge);padding:0 0 20px;flex-wrap:wrap}
+.mgmt-ld .mgmt-head .disp{font-size:clamp(42px,3.23vw,62px);font-weight:800;font-style:italic;letter-spacing:0;text-transform:uppercase;line-height:1;margin:0}
+.mgmt-ld-next{flex:0 0 auto;display:inline-block;background:var(--mgmt-yellow);color:var(--mgmt-plum-deep);border:0;font:700 22px var(--mgmt-font-display);letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;transform:skewX(-12deg);cursor:pointer}
+.mgmt-ld-next:hover{filter:brightness(1.1)}
+.mgmt-ld-next:focus-visible{outline:3px solid var(--mgmt-ink);outline-offset:3px}
+.mgmt-ld-cols{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:560px minmax(0,1fr);gap:52px;margin-top:26px}
+.mgmt-ld-pane{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 4px}
+.mgmt-ld-results{display:flex;flex-direction:column}
+.mgmt-ld-results>*{flex:0 0 auto}
+.mgmt-ld-hd{font:700 20px var(--mgmt-font-display);letter-spacing:.2em;text-transform:uppercase;color:var(--mgmt-yellow);margin:0 0 10px}
+.mgmt-ld-item{padding:14px 0;border-bottom:1px solid var(--mgmt-edge);display:flex;flex-direction:column;gap:3px;min-width:0}
+.mgmt-ld-slot{font-size:15px;color:var(--mgmt-secondary)}
+.mgmt-ld-slot.gold{color:var(--mgmt-yellow)}
+.mgmt-ld-title{font:700 26px/1.2 var(--mgmt-font-display);text-transform:uppercase;overflow-wrap:anywhere}
+.mgmt-ld-title.gold{color:var(--mgmt-yellow)}
+.mgmt-ld-sub{font:300 17px/1.5 var(--mgmt-font-body);color:var(--mgmt-secondary)}
+.mgmt-ld-detail{margin:2px 0 0;font-size:19px;font-weight:300;line-height:1.5;overflow-wrap:anywhere}
+.mgmt-ld-link{align-self:flex-start;background:none;border:0;padding:2px 0;margin:4px 0 0;color:var(--mgmt-yellow);font:700 16px var(--mgmt-font-display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.mgmt-ld-link:hover{filter:brightness(1.15)}
+.mgmt-ld-link:focus-visible{outline:2px solid var(--mgmt-yellow);outline-offset:2px}
+.mgmt-ld-tout{margin-top:auto}
+@media(min-width:1280px) and (max-width:1599px){
+  .mgmt-ld-cols{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:24px}
+}
+@media(max-width:1279px){
+  .mgmt-ld{padding:40px 32px 48px}
+  .mgmt-ld-cols{grid-template-columns:1fr;gap:24px}
+  .mgmt-ld-pane{overflow:visible}
+  .mgmt-ld-tout{margin-top:12px}
+}
+/* ==== [FIN ANCRE] ==== */
+/* ==== [ANCRE: ARENE_LOT4_FIDELITE_05] — Maquette 05 : scène 1920×1080,
+   octogone en fond plein cadre ; fil, bandeau et commandes en surimpression.
+   Le canvas et l'écran ne reçoivent ici que des règles de présentation. ==== */
+#app.arene .arene-scr{position:relative;width:100%;height:100vh;height:100dvh;min-height:640px;overflow:hidden;padding:0;margin:0;
+  --text:#FFF8EE;--muted:#D9CCC0;--gold:#FFC83D;--blood:#E5322D;--line:rgba(255,248,238,.28);
+  color:var(--text);font-family:'Saira','Segoe UI',sans-serif}
+.arene-scr #arene-socle-cv{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.arene-scr .arene-top{position:absolute;top:34px;left:64px;right:64px;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:start}
+.arene-scr .arene-plate{min-width:0}
+.arene-scr .arene-plate:last-child{text-align:right}
+.arene-scr .arene-plate-bar{width:min(380px,100%);height:6px;transform:skewX(-20deg);background:#FFC83D}
+.arene-scr .arene-plate:last-child .arene-plate-bar{margin-left:auto;background:#E5322D}
+.arene-scr .arene-name{font:italic 800 clamp(28px,2vw,38px)/1 'Saira Condensed','Arial Narrow',sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.arene-scr .arene-style{font-size:15px;font-weight:300;color:var(--muted)}
+.arene-scr .arene-clock{min-width:170px;padding:10px 34px;background:rgba(33,27,30,.85);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);text-align:center;font-family:'Saira Condensed','Arial Narrow',sans-serif}
+.arene-clock #ar2-rond{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--gold)}
+.arene-clock #ar2-temps{font-size:44px;font-weight:800;font-style:italic;line-height:1}
+.arene-clock #ar2-phase{font-size:13px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.arene-scr .arene-fil{position:absolute;top:210px;left:64px;z-index:3;width:min(420px,34%);max-height:calc(100% - 400px);overflow-y:auto;padding:12px 16px 16px 0;
+  background:linear-gradient(90deg,rgba(33,27,30,.88),rgba(33,27,30,.76) 85%,transparent)}
+.arene-fil h3{font:700 18px 'Saira Condensed',sans-serif;letter-spacing:.18em;color:var(--muted);margin:0 0 14px;text-transform:uppercase}
+.arene-fil .arene-moment{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;margin:0 0 14px;font-size:17px;line-height:1.45;font-weight:300}
+.arene-fil .arene-moment:first-child{font-size:18px;font-weight:400}
+.arene-fil .arene-moment-time{font:700 17px 'Saira Condensed',sans-serif;color:var(--muted)}
+.arene-fil .arene-moment:first-child .arene-moment-time{color:var(--gold)}
+.arene-scr .arene-caption{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);z-index:3;max-width:min(760px,80%);width:max-content;min-height:0;padding:6px 26px;background:rgba(31,26,29,.72);text-align:center;
+  font:italic 700 clamp(22px,1.9vw,36px)/1.3 'Saira Condensed',sans-serif;text-transform:uppercase;pointer-events:none}
+.arene-caption:not(:empty)::before,.arene-caption:not(:empty)::after{content:'';position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#FFC83D 50%,transparent)}
+.arene-caption::before{top:0}.arene-caption::after{bottom:0}
+.arene-scr .arene-result{position:absolute;left:50%;bottom:200px;transform:translateX(-50%);z-index:3;text-align:center;background:rgba(33,27,30,.88);color:var(--gold);font:italic 800 34px 'Saira Condensed',sans-serif;text-transform:uppercase;padding:8px 24px}
+.arene-scr .arene-controls{position:absolute;left:64px;right:64px;bottom:36px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.arene-controls .btn{width:auto;margin:0;padding:12px 22px;min-height:48px;font:700 19px 'Saira Condensed',sans-serif;color:var(--text);background:rgba(33,27,30,.8);border:1px solid var(--line);box-shadow:none;backdrop-filter:none}
+.arene-controls .btn::before{display:none}
+.arene-controls .btn[aria-pressed="true"]{color:#1F1A1D;background:var(--text);border-color:var(--text)}
+.arene-controls .btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.arene-controls .arene-spacer{flex:1}
+ @media(max-width:900px){.arene-scr .arene-top{left:20px;right:20px}.arene-scr .arene-fil{left:20px;top:175px;width:45%;max-height:40%}.arene-scr .arene-controls{left:20px;right:20px;bottom:20px;gap:6px}.arene-controls .btn{font-size:15px;padding:8px}.arene-scr .arene-caption{bottom:105px}}
+ /* ==== [ANCRE: P11_T1_CEREMONIE_STYLE] — Monde lot 55 T1 ==== */
+  .ce3-ecran{padding:34px 4%;color:#E9E6E1}.ce3-ecran h1{font-size:56px;line-height:1;margin:0 0 14px}.ce3-ecran>p{font-size:24px}.ce3-entete{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.ce3-entete p{font-size:24px}.ce3-entete strong{font-size:24px;border:2px solid rgba(233,230,225,.38);padding:12px 18px}.ce3-grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ce3-prix,.ce3-carnet>article{background:#121010;border:2px solid rgba(233,230,225,.5);padding:20px;min-width:0}.ce3-prix h2,.ce3-carnet h2{font-size:24px;color:#F0B220;margin:0 0 12px}.ce3-prix strong{font-size:36px;line-height:1.05;display:block}.ce3-prix p,.ce3-carnet p{font-size:24px;line-height:1.2}.ce3-carnet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ce3-ecran button{font-size:24px;padding:12px 22px;margin-top:18px}.ce3-classement{margin-top:18px;background:#121010;padding:14px 20px}.ce3-classement h2{font-size:24px;color:#F0B220;margin:0 0 8px}.ce3-classement ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}.ce3-rang{display:flex;gap:12px;font-size:24px;align-items:center}.ce3-rang b{color:#F0B220}
+</style>
+<link rel="stylesheet" href="ui-skin.css?v=b318">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0D0B0B">
+<link rel="stylesheet" href="ui-cadre.css?v=b318">
+<link rel="stylesheet" href="ui-duo.css?v=b318">
+<link rel="stylesheet" href="ui-pantheon.css?v=b318">
+<link rel="stylesheet" href="ui-carriere.css?v=b318">
+<link rel="stylesheet" href="ui-carriere-pc.css?v=b318">
+<link rel="stylesheet" href="mgmt-ecran-recruteur.css?v=b318">
+</head>
+<body><div id="app"></div>
+<script src="demo-config.js?v=b318"></script>
+<script src="data-skills.js?v=b318"></script>
+<script src="data-content.js?v=b318"></script>
+<!-- ==== [ANCRE: DATA_FAITH_SPLIT_V3] — Plan V3 LOT 0 §0.2 : ui-04 dépassait
+     3300 lignes en mélangeant écrans ET corpus. Deux fichiers de données
+     pures, aucune fonction d'écran dedans, chargés avant engine.js (aucune
+     de leurs constantes n'a besoin d'autre chose que des littéraux JS). ==== -->
+<script src="data-people.js?v=b318"></script>
+<script src="stockage.js?v=b318"></script>
+<script src="engine.js?v=b318"></script>
+<!-- ==== [ANCRE: ENGINE_COMBAT_SPLIT] — chantier 4 (refactorisation
+     progressive du moteur) : engine-combat.js extrait d'engine.js à
+     l'IDENTIQUE (STYLE_PROFILE, simulateFight, applyResult, catalogue des
+     finitions, winProbEstimate) — le bloc le plus interdépendant du moteur,
+     laissé en dernier comme prévu par le plan. Dépend des primitives
+     d'engine.js (rnd/pick/clamp/eff/overall/reachEdge...) donc chargé juste
+     après lui. ==== -->
+<script src="engine-combat-tactics.js?v=b318"></script>
+<script src="engine-combat-striking.js?v=b318"></script>
+<script src="engine-combat-grappling.js?v=b318"></script>
+<script src="engine-combat-officials.js?v=b318"></script>
+<script src="engine-combat.js?v=b318"></script>
+<script src="engine-combat-outcomes.js?v=b318"></script>
+<!-- ==== [ANCRE: ENGINE_PROGRESSION_SPLIT] — chantier 4 (refactorisation
+     progressive du moteur) : engine-progression.js extrait d'engine.js à
+     l'IDENTIQUE (vieillissement/déclin, blessures, fraîcheur, deltas
+     d'entraînement bornés, catalogue de compétences, épithètes, moteur de
+     texte contextuel). applyOrgAdvancementBoost (engine-career.js) et
+     executeCampTier (engine-events.js) appellent applyDeltas() d'ici, donc
+     chargé avant les deux. ==== -->
+<script src="engine-progression.js?v=b318"></script>
+<!-- ==== [ANCRE: ENGINE_CAREER_SPLIT] — chantier 4 (refactorisation progressive
+     du moteur) : engine-career.js extrait d'engine.js à l'IDENTIQUE (échelle
+     d'organisations, cachets/contrats, Elo, classement P4P). Dépend des
+     primitives d'engine.js (num/clamp/eff/reachEdge/overall/applyDeltas...)
+     donc chargé juste après lui. ==== -->
+<script src="engine-career.js?v=b318"></script>
+<!-- ==== [ANCRE: ENGINE_EVENTS_SPLIT] — chantier 4 (refactorisation progressive
+     du moteur) : engine-events.js extrait d'engine.js à l'IDENTIQUE (eras MMA,
+     actualités, mémoire tactique, sponsor, personnalité, modes alternatifs,
+     Mue Martiale, synergies, IA adaptative, camps, rivalités/hype/arcs
+     narratifs, worldTick — worldTick() appelle p4pScore(), donc chargé après
+     engine-career.js). Dépend des primitives d'engine.js (rnd/pick/clamp/
+     DIVISIONS/STYLES/ATTR_KEYS...) donc chargé juste après lui, jamais avant,
+     et toujours avant state.js/ui-*.js qui appellent ces fonctions. ==== -->
+<script src="engine-events.js?v=b318"></script>
+<script src="state/state-core.js?v=b318"></script>
+<script src="state/state-analytics.js?v=b318"></script>
+<script src="state/state-save.js?v=b318"></script>
+<script src="state/state-migration.js?v=b318"></script>
+<script src="state/state-validation.js?v=b318"></script>
+<script src="state/state-hof.js?v=b318"></script>
+<!-- ui.js a été découpé en 8 fichiers plus petits (refactor du __/2026) pour
+     rester lisible et maintenable — l'ORDRE de chargement ci-dessous est
+     important et ne doit jamais être changé (voir le commentaire d'en-tête
+     de chaque fichier ui-0X-*.js pour le détail). -->
+<script src="ui-01-roster-matchmaking.js?v=b318"></script>
+<script src="ui-02-fight-prep-events.js?v=b318"></script>
+<script src="ui-03-contracts-arcade-data.js?v=b318"></script>
+<script src="ui-05-fight-resolution.js?v=b318"></script>
+<script src="ui-06-career-screens.js?v=b318"></script>
+<script src="ui-07-contracts-legacy-screens.js?v=b318"></script>
+<script src="ui-08-controller-arena.js?v=b318"></script>
+<script src="ui-carriere-pc.js?v=b318"></script>
+<!-- ui-09-arena.js : second découpage, ultérieur au split en 8 fichiers ci-
+     dessus (F-07, hygiène technique) — isole le moteur de rendu Canvas 2D de
+     l'arène, extrait de ui-08. Chargé APRÈS ui-08 : plusieurs écrans qui le
+     pilotent (scr_arena, scr_fight_flash, scr_fight_flash) sont restés dans ui-08 car référencés par nom
+     dans son objet SCREENS, évalué dès le chargement du script. -->
+<!-- ==== [ANCRE: DUEL_CODEC] — LOT DUEL-01 : "Duel entre amis" (Carrière
+     Complète). duel-codec.js (codec/PRNG/série, zéro dépendance à G) doit
+     être chargé après engine-combat.js (simulateFight) et data-skills.js
+     (SKILLS), donc en toute fin de chaîne moteur ; ui-10-duel.js (écrans +
+     branchement CL) dépend de lui et de CL/SCREENS (posés par ui-08), donc
+     chargé juste après, toujours avant main.js. ==== -->
+<script src="duel-codec.js?v=b318"></script>
+<script src="ui-10-duel.js?v=b318"></script>
+<!-- ==== [ANCRE: MGMT_LOT1E_CLAVIER_SCRIPTS] — Lot 1e-7 : ui-11-keys.js porte
+     le dispatcher clavier global (registre par écran, écouteur unique) :
+     aucune dépendance au chargement, mais chargé avant les écrans qui s'y
+     enregistrent (mgmt-screens.js et suivants). ==== -->
+<script src="ui-11-keys.js?v=b318"></script>
+<!-- ==== [ANCRE: MGMT_LOT1_SCRIPTS] — Lot 1 mode management : données (pures,
+     sans dépendance), logique du bureau (runtime : engine.js, ui-01 pour
+     makeName/correlatedRecord, state), écrans (SCREENS/CL posés par ui-08
+     et étendus via Object.assign). Toujours avant main.js. ==== -->
+<script src="mgmt-data.js?v=b318"></script>
+<script src="mgmt-organisations-data.js?v=b318"></script>
+<script src="mgmt-poste-data.js?v=b318"></script>
+<script src="mgmt-organisations-identites-data.js?v=b318"></script>
+<script src="mgmt-matchmakers-data.js?v=b318"></script>
+<script src="mgmt-organisations.js?v=b318"></script>
+<script src="mgmt-manque.js?v=b318"></script>
+<script src="mgmt-humanite-data.js?v=b318"></script>
+<script src="mgmt-surnoms-gagnes-data.js?v=b318"></script>
+<script src="mgmt-voix-data.js?v=b319"></script>
+<script src="mgmt-camps-data.js?v=b318"></script>
+<script src="mgmt-retraits-data.js?v=b318"></script>
+<script src="mgmt-semaine-evenements-data.js?v=b318"></script>
+<script src="mgmt-medias-data.js?v=b318"></script>
+<script src="mgmt-humanite.js?v=b318"></script>
+<script src="mgmt-bureau.js?v=b318"></script>
+<script src="mgmt-surnoms-gagnes.js?v=b318"></script>
+<script src="mgmt-carte.js?v=b318"></script>
+<script src="mgmt-releve.js?v=b318"></script>
+<script src="mgmt-stats.js?v=b318"></script>
+<script src="mgmt-combat-chiffres.js?v=b318"></script>
+<script src="mgmt-traits.js?v=b318"></script>
+<script src="mgmt-traits-textes.js?v=b318x"></script>
+<script src="mgmt-leaders.js?v=b318"></script>
+<script src="mgmt-corps.js?v=b319xx"></script>
+<script src="mgmt-defis-data.js?v=b318"></script>
+<script src="mgmt-defis.js?v=b318xxx"></script>
+<script src="mgmt-ceremonie.js?v=b318x"></script>
+<script src="mgmt-argent.js?v=b318"></script>
+<script src="mgmt-poste.js?v=b318x"></script>
+<script src="mgmt-monde.js?v=b318"></script>
+<script src="mgmt-orgs-agissent.js?v=b318"></script>
+<script src="mgmt-rivalite-orgs.js?v=b318"></script>
+<script src="mgmt-ceintures.js?v=b318"></script>
+<script src="mgmt-vie.js?v=b318"></script>
+<script src="mgmt-memoire-data.js?v=b318"></script>
+<script src="mgmt-memoire.js?v=b318"></script>
+<script src="mgmt-attention.js?v=b318"></script>
+<script src="mgmt-actualites.js?v=b318"></script>
+<script src="mgmt-histoires.js?v=b318"></script>
+<script src="mgmt-espoirs.js?v=b318"></script>
+<script src="mgmt-promesses.js?v=b318"></script>
+<script src="mgmt-rivalites.js?v=b318"></script>
+<script src="mgmt-discours-data.js?v=b318"></script>
+<script src="mgmt-discours.js?v=b318"></script>
+<script src="mgmt-voix.js?v=b319"></script>
+<script src="mgmt-niveau.js?v=b318"></script>
+<script src="mgmt-camps.js?v=b318"></script>
+<script src="mgmt-suivi.js?v=b318"></script>
+<script src="mgmt-contrats.js?v=b318"></script>
+<!-- ==== [ANCRE: MONDE_LOT6_T1_SCRIPT] — Monde lot 6 T1 ==== -->
+<script src="mgmt-raisons.js?v=b318"></script>
+<script src="mgmt-salles.js?v=b318"></script>
+<script src="mgmt-agenda.js?v=b318"></script>
+<script src="mgmt-compression.js?v=b318"></script>
+<script src="mgmt-save.js?v=b318"></script>
+<script src="mgmt-salle-primes-data.js?v=b318"></script>
+<script src="mgmt-predecesseur.js?v=b318"></script>
+<script src="mgmt-passe.js?v=b318"></script>
+<script src="mgmt-duo.js?v=b318"></script>
+<script src="mgmt-duo-ui.js?v=b318"></script>
+<script src="mgmt-duo-draft.js?v=b318"></script>
+<!-- ==== [ANCRE: MGMT_LOT4_T1_ECRANS] — Lot 4 T1 : ui-08 a posé CL/SCREENS,
+     ui-11 a posé keysRegister ; les cinq écrans sont déclarés avant que le
+     contrôleur commun les enregistre et étende CL. ==== -->
+<script src="mgmt-ecran-semaine.js?v=b318"></script>
+<script src="mgmt-ecran-carte.js?v=b318"></script>
+<script src="mgmt-ecran-soiree.js?v=b318"></script>
+<script src="mgmt-apres-data.js?v=b318"></script>
+<script src="mgmt-ecran-lendemain.js?v=b318"></script>
+<script src="mgmt-ecran-fiche.js?v=b318"></script>
+<!-- Lot 4 T7 : l'écran de l'organisation, chargé avant mgmt-screens.js. -->
+<script src="mgmt-ecran-organisation.js?v=b318x"></script>
+<script src="mgmt-guerre-ecran.js?v=b318x"></script>
+<script src="mgmt-ecran-poste.js?v=b318x"></script>
+<!-- Lot 4 T6 : l'écran des classements, chargé avant mgmt-screens.js. -->
+<script src="mgmt-ecran-classements.js?v=b318"></script>
+<script src="mgmt-ecran-actualites.js?v=b318"></script>
+<script src="mgmt-ecran-vestiaire.js?v=b318"></script>
+<script src="mgmt-effectif.js?v=b318"></script>
+<script src="mgmt-recrutement.js?v=b318"></script>
+<script src="mgmt-recruteur-data.js?v=b318"></script>
+<script src="mgmt-recruteur.js?v=b318"></script>
+<script src="mgmt-retraits.js?v=b318"></script>
+<script src="mgmt-semaine-evenements.js?v=b318"></script>
+<script src="mgmt-ecran-recruteur.js?v=b318"></script>
+<script src="mgmt-scenarios.js?v=b318"></script>
+<script src="mgmt-cadre.js?v=b318"></script>
+<script src="mgmt-emplacements.js?v=b318"></script>
+<script src="mgmt-nouvelle.js?v=b318"></script>
+<script src="mgmt-medias.js?v=b318"></script>
+<script src="mgmt-mouvement.js?v=b318"></script>
+<!-- Monde lot 12 T2 : arrivée historique conservée pour les écrans antérieurs. -->
+<script src="mgmt-prise-en-main.js?v=b319"></script>
+<!-- Monde lot 38 T2 : écran d'arrivée, après déclaration du repli historique. -->
+<script src="mgmt-ecran-espoirs-arrivee.js?v=b318xxx"></script>
+<script src="mgmt-screens.js?v=b318"></script>
+<script src="mgmt-fiche-stats.js?v=b318"></script>
+<script src="mgmt-fiche-cadre.js?v=b318"></script>
+<script src="mgmt-anciens.js?v=b318"></script>
+<script src="mgmt-fiche-planche.js?v=b318"></script>
+<script src="mgmt-calendrier.js?v=b318"></script>
+<script src="mgmt-carte-cadre.js?v=b318"></script>
+<script src="mgmt-prelims.js?v=b318"></script>
+<script src="mgmt-finances.js?v=b318"></script>
+<script src="mgmt-contrats-ecran.js?v=b319xxx"></script>
+<script src="mgmt-suivi-cadre.js?v=b318xx"></script>
+<script src="mgmt-su-leaders.js?v=b318"></script>
+<script src="arene-etat.js?v=b318"></script>
+<script src="arene-vue.js?v=b318"></script>
+<script src="arene-ecran.js?v=b318"></script>
+<script src="arene-coups.js?v=b318"></script>
+<script src="arene-salle.js?v=b318"></script>
+<script src="mgmt-combat-data.js?v=b318"></script>
+<script src="mgmt-commentaire-traits-data.js?v=b318"></script>
+<script src="mgmt-soiree-show.js?v=b318"></script>
+<script src="mgmt-temps-forts.js?v=b318"></script>
+<!-- Monde lot 3 T1 : faits publics, après les portes de lecture. -->
+<script src="mgmt-presentation-faits.js?v=b318"></script>
+<!-- Monde lot 3 T2 : modèles puis composition publique sans écran. -->
+<script src="mgmt-presentation-data.js?v=b318"></script>
+<script src="mgmt-presentation-combattant.js?v=b318"></script>
+<!-- Monde lot 3 T3 : données publiques de paire, sans nouvel écran. -->
+<script src="mgmt-presentation-combat-data.js?v=b318"></script>
+<script src="mgmt-presentation-combat.js?v=b318"></script>
+
+<script src="mgmt-combat.js?v=b318"></script>
+<script src="mgmt-ecran-discours.js?v=b318"></script>
+<script src="mgmt-soiree-cadre.js?v=b318xx"></script>
+<script src="mgmt-salle-ambiance.js?v=b318"></script>
+<script src="mgmt-primes.js?v=b318"></script>
+<script src="mgmt-lendemain-cadre.js?v=b318x"></script>
+<script src="mgmt-demo.js?v=b318"></script>
+<!-- Monde lot 12 T2 : Accueil fidèle à la planche, versions de cache actualisées. -->
+<script src="mgmt-accueil.js?v=b318x"></script>
+<script src="mgmt-ecran-semaine-combat.js?v=b318"></script>
+<!-- Monde lot 3 T5 : écrans publics, après toutes les entrées. -->
+<script src="mgmt-presentation-ecrans.js?v=b318"></script>
+<script src="mgmt-son.js?v=b318"></script>
+<script src="mgmt-reglages.js?v=b318"></script>
+<script src="mgmt-options.js?v=b318"></script>
+<script src="mgmt-animations.js?v=b318"></script>
+<script src="mgmt-duo-ecrans.js?v=b318"></script>
+<script src="mgmt-duo-encheres.js?v=b318"></script>
+<script src="mgmt-duo-soiree.js?v=b318"></script>
+<script src="mgmt-duo-presentation.js?v=b318"></script>
+<script src="mgmt-duo-fiche.js?v=b318"></script>
+<!-- Monde lot 19 T14 : l'écran du bilan de la super carte (docs/lots/DUO-T4.md §4). -->
+<script src="mgmt-duo-bilan.js?v=b318"></script>
+<script src="main.js?v=b318"></script>
+</body></html>
